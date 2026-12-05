@@ -61,7 +61,7 @@ test('storage failures and unknown links show explicit errors rather than defaul
 function dashboardContext(fetch) {
   const html = readFileSync(new URL('../admin/dashboard.html', import.meta.url), 'utf8');
   for (const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) new vm.Script(match[1]);
-  const ids = ['climbingLinkLanguage', 'climbingLinkSite', 'climbingLinkPrice', 'climbingLinkTime', 'climbingLinkDate', 'climbingLinkDuration', 'loginGate', 'loginError', 'adminPassword', 'generateClimbingLink', 'generatedClimbingMessage', 'copyClimbingMessage', 'openClimbingLink', 'climbingLinkStatus', 'climbingLinkBuilder'];
+  const ids = ['generatedClimbingUrl', 'generatedClimbingLinkBox', 'climbingLinkLanguage', 'climbingLinkSite', 'climbingLinkPrice', 'climbingLinkTime', 'climbingLinkDate', 'climbingLinkDuration', 'loginGate', 'loginError', 'adminPassword', 'generateClimbingLink', 'generatedClimbingMessage', 'copyClimbingMessage', 'openClimbingLink', 'climbingLinkStatus', 'climbingLinkBuilder'];
   const fields = Object.fromEntries(ids.map(id => [id, { value: '', reportValidity: () => true, classList: { add() {}, remove() {} }, removeAttribute(name) { delete this[name]; }, select() {}, focus() {}, addEventListener(type, fn) { this[type] = fn; } }]));
   Object.entries({ climbingLinkLanguage: 'en', climbingLinkSite: 'alikou', climbingLinkPrice: '250', climbingLinkTime: '09:30', climbingLinkDate: '2026-12-05', climbingLinkDuration: '3.5' }).forEach(([id, value]) => fields[id].value = value);
   const context = vm.createContext({ $: id => fields[id], fetch, URL, location: { origin }, AbortController, setTimeout, clearTimeout, navigator: { clipboard: { async writeText(value) { context.copied = value; } } } });
@@ -79,6 +79,9 @@ test('dashboard copies full localized message with the short link and no activit
     assert(fields.generatedClimbingMessage.value.includes(`${origin}/s/abcdefghijklmnop`));
     assert(!fields.generatedClimbingMessage.value.includes('price='));
     assert.equal(fields.generatedClimbingMessage.lang, language);
+    assert.equal(fields.generatedClimbingUrl.value, `${origin}/s/abcdefghijklmnop`);
+    await context.copyClimbingLink();
+    assert.equal(context.copied, fields.generatedClimbingUrl.value);
     await context.copyClimbingMessage();
     assert.equal(context.copied, fields.generatedClimbingMessage.value);
   }
@@ -92,10 +95,12 @@ test('dashboard handles failed saves and discards responses for changed activity
   resolve(Response.json({ url: `${origin}/s/abcdefghijklmnop` }, { status: 201 }));
   await pending;
   assert.equal(fields.generatedClimbingMessage.value, '');
+  assert.equal(fields.generatedClimbingUrl.value, '');
   assert.equal(fields.copyClimbingMessage.disabled, true);
   context.fetch = async () => new Response('', { status: 503 });
   await context.generateClimbingLink();
   assert.equal(fields.generatedClimbingMessage.value, '');
+  assert.equal(fields.generatedClimbingUrl.value, '');
   assert.equal(fields.copyClimbingMessage.disabled, true);
   assert.equal(fields.generateClimbingLink.disabled, false);
 });

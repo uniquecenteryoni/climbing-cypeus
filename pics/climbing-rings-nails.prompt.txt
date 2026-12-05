@@ -1,0 +1,4 @@
+Tool: built-in image_gen
+Output: pics/climbing-rings-nails.webp
+
+Use case: illustration-story. Asset type: small landscape comic illustration for a rock climbing preparation website. Friendly funny two-panel cartoon, warm cream background, teal blue outlines and yellow accents. Left: a gold ring character relaxing on a tiny lounge chair beside a safely closed jewelry box at the base of a cliff, on vacation instead of climbing. Right: an amused human climber with helmet and comically long manicured fingernails looking at their hand beside a rock hold, clearly preparing on the ground, no injury. Communicate remove rings before climbing and beware long nails. Clean readable charming editorial cartoon, no text, no letters, no watermark, no gore. Landscape 3:2.

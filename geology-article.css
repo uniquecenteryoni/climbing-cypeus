@@ -1,0 +1,67 @@
+/* Long-form article: "What Are We Climbing On?" (geology of Cyprus crags) */
+.geo{--green:#2c5f2d;--moss:#647c50;--orange:#d4772b;--sand:#f6efe3;--ink:#22261f;--muted:#5d6457;--line:#e4dccd;color:var(--ink);background:#fffdf9;font-family:'Rubik','Montserrat',system-ui,sans-serif}
+.geo *{box-sizing:border-box}
+.geo-hero{position:relative;min-height:72vh;display:flex;align-items:flex-end;color:#fff;background:#1f2a1d center/cover no-repeat}
+.geo-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,12,.15) 0%,rgba(15,20,12,.55) 55%,rgba(15,20,12,.88) 100%)}
+.geo-hero-inner{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:7rem 1.25rem 3rem;width:100%}
+.geo-crumbs{font-size:.9rem;opacity:.85;margin:0 0 1.2rem}.geo-crumbs a{color:#fff}
+.geo-kicker{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f9c36a;margin:0 0 .8rem}
+.geo-hero h1{font-size:clamp(2.1rem,5.4vw,3.7rem);line-height:1.08;margin:0 0 1rem;color:#fff}
+.geo-hero .geo-sub{font-size:clamp(1.05rem,2.2vw,1.3rem);line-height:1.6;max-width:680px;opacity:.95;margin:0}
+.geo-meta{margin-top:1.4rem;font-size:.88rem;opacity:.8}
+.geo-body{max-width:760px;margin:0 auto;padding:3rem 1.25rem 4rem;font-size:1.08rem;line-height:1.85}
+.geo-body h2{font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25;color:var(--green);margin:3.4rem 0 1rem;scroll-margin-top:90px}
+.geo-body h3{font-size:1.22rem;color:var(--ink);margin:2.2rem 0 .6rem}
+.geo-body p{margin:0 0 1.2rem}
+.geo-body a{color:var(--green);text-underline-offset:3px}
+.geo-body ul,.geo-body ol{padding-inline-start:1.3rem;margin:0 0 1.3rem}.geo-body li{margin:.35rem 0}
+.geo-body sup a{text-decoration:none;font-weight:700;font-size:.78em;color:var(--orange);padding:0 .1em}
+.geo-hook{background:var(--green);color:#fff;border-radius:18px;padding:1.6rem 1.6rem 1.3rem;margin:0 0 2.4rem;box-shadow:0 14px 40px -18px rgba(44,95,45,.6)}
+.geo-hook strong{color:#f9c36a}
+.geo-hook p{margin:0 0 .7rem}.geo-hook p:last-child{margin:0}
+.geo-hook .geo-hook-title{font-size:1.35rem;font-weight:800;line-height:1.3;margin:0 0 .7rem}
+.geo-toc{background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.4rem;margin:0 0 2rem;font-size:.98rem}
+.geo-toc strong{display:block;margin-bottom:.4rem;color:var(--green)}
+.geo-toc ol{margin:0;columns:2;column-gap:2rem}.geo-toc li{margin:.2rem 0;break-inside:avoid}
+.geo-toc a{color:var(--ink);text-decoration:none}.geo-toc a:hover{color:var(--orange)}
+.geo-note{border-inline-start:4px solid var(--orange);background:#fff6ec;padding:1rem 1.2rem;border-radius:0 12px 12px 0;margin:1.6rem 0}
+[dir="rtl"] .geo-note{border-radius:12px 0 0 12px}
+.geo-note p:last-child{margin:0}
+.geo-evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.6rem 0 2rem}
+.geo-evidence div{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;background:#fff;font-size:.95rem;line-height:1.6}
+.geo-evidence b{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem}
+.geo-evidence .ev-fact b{color:var(--green)}.geo-evidence .ev-local b{color:var(--moss)}.geo-evidence .ev-hyp b{color:var(--orange)}
+.geo-figure{margin:2rem 0}.geo-figure img{width:100%;border-radius:14px;display:block}
+.geo-figure figcaption{font-size:.88rem;color:var(--muted);margin-top:.5rem}
+.geo-timeline{list-style:none;padding:0!important;margin:1.5rem 0 2rem;border-inline-start:3px solid var(--line)}
+.geo-timeline li{position:relative;padding:.2rem 0 .9rem 0;padding-inline-start:1.3rem}
+.geo-timeline li::before{content:"";position:absolute;inset-inline-start:-8px;top:.7rem;width:13px;height:13px;border-radius:50%;background:var(--orange)}
+.geo-timeline .t{font-weight:800;color:var(--green);display:block;font-size:.95rem}
+.geo-table-wrap{overflow-x:auto;margin:1.6rem -1.25rem 2rem;padding:0 1.25rem}
+.geo-table{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:.9rem;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.geo-table th,.geo-table td{padding:.75rem .8rem;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+.geo-table thead th{background:var(--green);color:#fff;font-weight:700;font-size:.85rem}
+.geo-table tbody th{background:var(--sand);font-weight:800;white-space:nowrap}
+.geo-table tr:last-child td,.geo-table tr:last-child th{border-bottom:0}
+.geo-pill{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.pill-high{background:#fde2d0;color:#9a3f0b}.pill-mid{background:#fdf0c9;color:#7a5a00}.pill-low{background:#dcefd8;color:#245a25}
+.geo-bars{margin:1.2rem 0 2rem;display:grid;gap:.55rem}
+.geo-bar{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:.8rem;font-size:.92rem}
+.geo-bar span{height:12px;border-radius:999px;background:linear-gradient(90deg,var(--orange),#e9a15f)}
+.geo-bar.lime span{background:linear-gradient(90deg,var(--moss),#9bb187)}
+.geo-test{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.4rem 0 1.8rem;counter-reset:step}
+.geo-test div{background:var(--sand);border-radius:14px;padding:1rem;font-size:.95rem;line-height:1.6;position:relative}
+.geo-test div::before{counter-increment:step;content:counter(step);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;margin-bottom:.4rem}
+.geo-moral{margin:3.5rem 0 1rem;padding:2rem 1.6rem;border-radius:20px;background:linear-gradient(135deg,#2c5f2d,#1e3f1f);color:#fff}
+.geo-moral h2{color:#f9c36a!important;margin-top:0!important}
+.geo-moral p:last-child{margin:0;font-weight:700;font-size:1.15rem}
+.geo-sources{font-size:.9rem;line-height:1.6;color:var(--muted)}
+.geo-sources ol{padding-inline-start:1.5rem}.geo-sources li{margin:.5rem 0;scroll-margin-top:90px}
+.geo-sources a{word-break:break-word}
+.geo-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin:2.2rem 0 0}
+.geo-cta a{display:inline-block;padding:.75rem 1.2rem;border-radius:999px;background:var(--orange);color:#fff!important;text-decoration:none;font-weight:700;font-size:.98rem}
+.geo-cta a.alt{background:#fff;color:var(--green)!important;border:2px solid var(--green)}
+.geo-disclaimer{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;margin-top:2.5rem}
+@media (max-width:720px){.geo-evidence,.geo-test{grid-template-columns:1fr}.geo-toc ol{columns:1}.geo-bar{grid-template-columns:110px 1fr}.geo-body{font-size:1.03rem}}
+.geo-body h2,.geo-body h3,.geo-body p,.geo-body li{text-align:start}
+.geo-moral h2,.geo-moral p{text-align:start}

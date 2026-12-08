@@ -85,8 +85,8 @@ function upgradeCompactFooter() {
     const isEnglish = document.documentElement.lang === 'en' || window.location.pathname.startsWith('/en/');
     const home = isEnglish ? '/en/' : '/';
     const labels = isEnglish
-        ? { tagline: 'Rock climbing, rappelling and equipment rental in Cyprus', links: 'Explore', tours: 'Rock climbing & rappelling', course: 'Lead climbing course', gear: 'Equipment rental', contact: 'Contact', admin: 'Admin panel', social: 'Follow Climbing Cyprus', rights: 'All rights reserved' }
-        : { tagline: 'טיפוס צוקים, סנפלינג והשכרת ציוד בקפריסין', links: 'לגלות', tours: 'טיפוס צוקים וסנפלינג', course: 'קורס טיפוס הובלה', gear: 'השכרת ציוד', contact: 'יצירת קשר', admin: 'פאנל ניהול', social: 'עקבו אחרי Climbing Cyprus', rights: 'כל הזכויות שמורות' };
+        ? { tagline: 'Rock climbing, rappelling and equipment rental in Cyprus', links: 'Explore', tours: 'Activities', course: 'Lead climbing course', gear: 'Equipment rental', contact: 'Contact', admin: 'Admin panel', social: 'Follow Climbing Cyprus', rights: 'All rights reserved' }
+        : { tagline: 'טיפוס צוקים, סנפלינג והשכרת ציוד בקפריסין', links: 'לגלות', tours: 'פעילויות', course: 'קורס טיפוס הובלה', gear: 'השכרת ציוד', contact: 'יצירת קשר', admin: 'פאנל ניהול', social: 'עקבו אחרי Climbing Cyprus', rights: 'כל הזכויות שמורות' };
 
     const container = document.createElement('div');
     container.className = 'container';

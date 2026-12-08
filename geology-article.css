@@ -65,3 +65,5 @@
 @media (max-width:720px){.geo-evidence,.geo-test{grid-template-columns:1fr}.geo-toc ol{columns:1}.geo-bar{grid-template-columns:110px 1fr}.geo-body{font-size:1.03rem}}
 .geo-body h2,.geo-body h3,.geo-body p,.geo-body li{text-align:start}
 .geo-moral h2,.geo-moral p{text-align:start}
+.geo-svg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.geo-svg svg{display:block;width:100%;height:auto}
+.geo-body sup+sup::before{content:",";font-size:.78em;color:var(--orange)}

@@ -1,0 +1,296 @@
+/* Unified contact panel: story + form live inside one card, side-by-side action buttons.
+   Loaded last on / and /en/; selectors are intentionally specific to override older layers. */
+
+html body #contact.contact .contact-shell {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
+    gap: 0 !important;
+    align-items: stretch !important;
+    width: min(1180px, calc(100% - 2rem)) !important;
+    margin-inline: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 28px !important;
+    background: #fffefa !important;
+    box-shadow: 0 24px 60px rgba(7, 61, 56, 0.14), 0 2px 6px rgba(7, 61, 56, 0.06) !important;
+    border: 1px solid rgba(7, 61, 56, 0.08) !important;
+}
+
+/* ---------- Story side ---------- */
+html body #contact.contact .contact-story {
+    position: relative !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    align-self: stretch !important;
+    height: auto !important;
+    min-height: 640px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+    background: #073d38 !important;
+}
+
+html body #contact.contact .contact-story-media {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    background-size: cover !important;
+    background-position: 30% center !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+html body #contact.contact .contact-story::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    border-radius: 0 !important;
+    background:
+        linear-gradient(180deg, rgba(4, 38, 35, 0) 0%, rgba(4, 38, 35, 0.25) 30%, rgba(4, 38, 35, 0.88) 66%, #042623 100%) !important;
+    pointer-events: none !important;
+}
+
+html body #contact.contact .contact-story-content {
+    position: relative !important;
+    z-index: 1 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: clamp(2rem, 3.5vw, 3rem) !important;
+    background: transparent !important;
+    color: #fff !important;
+    text-align: start !important;
+}
+
+html body #contact.contact .contact-story h2 {
+    margin: 0 0 1rem !important;
+    color: #fff !important;
+    text-align: start !important;
+    font-size: clamp(2.1rem, 3.2vw, 2.9rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.02em !important;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25) !important;
+}
+
+html body #contact.contact .contact-underline {
+    display: block !important;
+    width: 4.5rem !important;
+    height: 4px !important;
+    margin-top: 1rem !important;
+    border-radius: 99px !important;
+    background: #ec7619 !important;
+}
+
+html body #contact.contact .contact-story .contact-intro {
+    max-width: 30rem !important;
+    margin: 0 0 1.6rem !important;
+    color: rgba(255, 255, 255, 0.86) !important;
+    font-size: 1.02rem !important;
+    line-height: 1.6 !important;
+}
+
+html body #contact.contact .contact-highlights {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 0.6rem !important;
+    margin: 0 !important;
+    padding-top: 1.4rem !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+html body #contact.contact .contact-highlight {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.85rem !important;
+    color: #fff !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+}
+
+html body #contact.contact .contact-highlight-icon {
+    display: inline-grid !important;
+    place-items: center !important;
+    flex: 0 0 2.6rem !important;
+    width: 2.6rem !important;
+    height: 2.6rem !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #f6a35c !important;
+    font-size: 1.05rem !important;
+    box-shadow: none !important;
+}
+
+/* ---------- Form side ---------- */
+html body #contact.contact .contact-form-wrapper {
+    margin: 0 !important;
+    padding: clamp(1.75rem, 3.5vw, 3rem) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fffefa !important;
+    box-shadow: none !important;
+}
+
+html body #contact.contact .contact-form-heading h3 {
+    margin: 0 0 0.35rem !important;
+    color: #073d38 !important;
+}
+
+html body #contact.contact .contact-form-heading {
+    margin-bottom: 1.5rem !important;
+}
+
+html body #contact.contact .interest-options {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.6rem !important;
+}
+
+html body #contact.contact .interest-option {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.45rem !important;
+    min-width: 0 !important;
+    min-height: 4.6rem !important;
+    padding: 0.8rem 0.5rem !important;
+    border: 1.5px solid #e3ddd1 !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    color: #2d4a45 !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: border-color .18s ease, background-color .18s ease, transform .18s ease, box-shadow .18s ease !important;
+}
+
+html body #contact.contact .interest-option i {
+    font-size: 1.25rem !important;
+    color: #5f7b75 !important;
+    transition: color .18s ease !important;
+}
+
+html body #contact.contact .interest-option:hover {
+    border-color: #ec7619 !important;
+    transform: translateY(-1px) !important;
+}
+
+html body #contact.contact .interest-option.is-selected {
+    border-color: #ec7619 !important;
+    background: #fff4ea !important;
+    color: #9a4307 !important;
+    box-shadow: 0 0 0 3px rgba(236, 118, 25, 0.14) !important;
+}
+
+html body #contact.contact .interest-option.is-selected i { color: #ec7619 !important; }
+
+/* Side-by-side WhatsApp + email buttons */
+html body #contact.contact .contact-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+    margin-top: 0.5rem !important;
+}
+
+html body #contact.contact .contact-buttons .whatsapp-btn { order: 1 !important; }
+html body #contact.contact .contact-buttons .submit-btn { order: 2 !important; }
+
+html body #contact.contact .contact-buttons :is(.submit-btn, .whatsapp-btn) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    grid-column: auto !important;
+    width: 100% !important;
+    min-height: 3.25rem !important;
+    margin: 0 !important;
+    padding: 0.8rem 1rem !important;
+    border-radius: 14px !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+}
+
+html body #contact.contact .contact-buttons .whatsapp-btn {
+    border: 0 !important;
+    background: #25a35a !important;
+    color: #fff !important;
+    box-shadow: 0 8px 18px rgba(37, 163, 90, 0.24) !important;
+}
+
+html body #contact.contact .contact-buttons .whatsapp-btn:hover { background: #1f8c4d !important; }
+
+html body #contact.contact .contact-buttons .submit-btn {
+    border: 1.5px solid #073d38 !important;
+    background: #073d38 !important;
+    color: #fff !important;
+    box-shadow: 0 8px 18px rgba(7, 61, 56, 0.18) !important;
+}
+
+html body #contact.contact .contact-buttons .submit-btn::before {
+    content: "\f0e0";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 400;
+}
+
+html body #contact.contact .contact-buttons .submit-btn:hover { background: #0b5049 !important; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    html body #contact.contact .contact-shell {
+        grid-template-columns: 1fr !important;
+        width: calc(100% - 1.5rem) !important;
+        border-radius: 22px !important;
+    }
+
+    html body #contact.contact .contact-story {
+        min-height: 360px !important;
+        padding: 0 !important;
+    }
+
+    html body #contact.contact .contact-story-media {
+        height: 100% !important;
+    }
+
+    html body #contact.contact .contact-story-content {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 6rem 1.5rem 1.75rem !important;
+    }
+
+    html body #contact.contact .contact-story h2 {
+        font-size: clamp(1.9rem, 8vw, 2.4rem) !important;
+    }
+
+    html body #contact.contact .contact-highlights {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 0.5rem !important;
+    }
+
+    html body #contact.contact .contact-highlight {
+        flex-direction: column !important;
+        text-align: center !important;
+        font-size: 0.8rem !important;
+        gap: 0.45rem !important;
+    }
+}
+
+@media (max-width: 420px) {
+    html body #contact.contact .contact-buttons :is(.submit-btn, .whatsapp-btn) {
+        padding-inline: 0.5rem !important;
+        font-size: 0.92rem !important;
+    }
+
+    html body #contact.contact .interest-option {
+        font-size: 0.82rem !important;
+        padding-inline: 0.3rem !important;
+    }
+}

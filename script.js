@@ -1213,7 +1213,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Auto-fill contact form message based on source
     function applyContactInterestFromUrl() {
         const requested = new URLSearchParams(window.location.search).get('interest');
-        const labels = { 'climbing-day': 'יום טיפוס', course: 'קורס', rappelling: 'סנפלינג', equipment: 'השכרת ציוד' };
+        const labels = { 'climbing-day': 'יום טיפוס', course: 'קורס הובלה', 'lead-course': 'קורס הובלה', rappelling: 'יום טיפוס', equipment: 'השכרת ציוד' };
         const interest = labels[requested] || requested;
         if (!interest) return;
         const options = document.querySelectorAll('#contact .interest-option');

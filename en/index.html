@@ -236,6 +236,7 @@
 <link rel="stylesheet" href="/quiz-integration.css?v=20261208-2">
 <link rel="stylesheet" href="../site-refinements.css?v=20261021-3">
 <link rel="stylesheet" href="../promo-strips.css?v=20261003-1">
+<link rel="stylesheet" href="/contact-panel.css?v=20261208-1">
 </head>
 <body class="landing-page homepage">
 <!-- Navigation -->
@@ -544,9 +545,9 @@
 <h2>Ready for your next<br/>climbing adventure<br/>in Cyprus?<span class="contact-underline" aria-hidden="true"></span></h2>
 <p class="contact-intro">Tell me what you're looking for and I'll help you choose the right climbing, rappelling, course or equipment option.</p>
 <div class="contact-highlights">
-<div class="contact-highlight"><span class="contact-highlight-icon"><i class="fa-solid fa-mountain-sun"></i></span><span>Rock climbing<br/>&amp; rappelling</span></div>
-<div class="contact-highlight"><span class="contact-highlight-icon"><i class="fa-solid fa-graduation-cap"></i></span><span>Courses &amp;<br/>skills training</span></div>
-<div class="contact-highlight"><span class="contact-highlight-icon"><i class="fa-solid fa-people-group"></i></span><span>Beginners, families<br/>&amp; experienced climbers</span></div>
+<div class="contact-highlight"><span class="contact-highlight-icon"><i class="fa-solid fa-mountain-sun"></i></span><span>Rock climbing &amp; rappelling</span></div>
+<div class="contact-highlight"><span class="contact-highlight-icon"><i class="fa-solid fa-graduation-cap"></i></span><span>Courses &amp; skills training</span></div>
+<div class="contact-highlight"><span class="contact-highlight-icon"><i class="fa-solid fa-people-group"></i></span><span>Beginners, families &amp; experienced climbers</span></div>
 </div>
 </div>
 </div>
@@ -571,10 +572,9 @@
 <div class="form-group form-group-interests">
 <label>What are you interested in?</label>
 <div class="interest-options" role="group" aria-label="What are you interested in?">
-<button type="button" class="interest-option is-selected" data-interest="יום טיפוס"><i class="fa-solid fa-person-hiking"></i><span>Climbing Day</span></button>
-<button type="button" class="interest-option" data-interest="קורס"><i class="fa-solid fa-graduation-cap"></i><span>Course</span></button>
-<button type="button" class="interest-option" data-interest="סנפלינג"><i class="fa-solid fa-person-falling"></i><span>Rappelling</span></button>
-<button type="button" class="interest-option" data-interest="השכרת ציוד"><i class="fa-solid fa-backpack"></i><span>Equipment rental</span></button>
+<button type="button" class="interest-option is-selected" data-interest="יום טיפוס"><i class="fa-solid fa-mountain-sun"></i><span>Climbing Day</span></button>
+<button type="button" class="interest-option" data-interest="קורס הובלה"><i class="fa-solid fa-graduation-cap"></i><span>Lead Course</span></button>
+<button type="button" class="interest-option" data-interest="השכרת ציוד"><i class="fa-solid fa-toolbox"></i><span>Gear Rental</span></button>
 </div>
 </div>
 <div class="form-group form-group-message">
@@ -603,7 +603,7 @@ document.querySelectorAll('#contact .interest-option').forEach(function (option)
     });
 });
 if (new URLSearchParams(window.location.search).get('interest') === 'lead-course') {
-    document.querySelector('#contact .interest-option[data-interest="קורס"]').click();
+    document.querySelector('#contact .interest-option[data-interest="קורס הובלה"]').click();
 }
 </script>
 <!-- Footer -->

@@ -67,3 +67,8 @@
 .geo-moral h2,.geo-moral p{text-align:start}
 .geo-svg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.geo-svg svg{display:block;width:100%;height:auto}
 .geo-body sup+sup::before{content:",";font-size:.78em;color:var(--orange)}
+/* Summary box: light, readable, still prominent (2026-12-08) */
+.geo-hook{background:#fff8ef;color:var(--ink);border:1px solid #f1dcc2;border-inline-start:6px solid var(--orange);border-radius:16px;padding:1.5rem 1.7rem;font-size:1.13rem;line-height:1.85;box-shadow:0 14px 34px -22px rgba(212,119,43,.55)}
+[dir="rtl"] .geo-hook{border-radius:16px}
+.geo-hook p{margin:0 0 .8rem}.geo-hook p:last-child{margin:0}
+.geo-hook strong{color:var(--green);font-weight:800;background:linear-gradient(transparent 62%,#fbdcb0 62%);padding:0 .1em}

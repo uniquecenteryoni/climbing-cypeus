@@ -91,3 +91,14 @@
 .geo-checklist-title{font-weight:800;font-size:1.15rem;color:var(--green);margin:0 0 .6rem!important}
 .geo-checklist ol{margin:0 0 .8rem}.geo-checklist p:last-child{margin:0;font-weight:700}
 @media (max-width:720px){.geo-hero{min-height:40vh}.geo-hero-inner{padding-top:2.6rem}.geo-photos{grid-template-columns:1fr}}
+/* 2026-12-08 round 3: bolt test cards and figure captions */
+.geo-tests{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.6rem 0 .6rem}
+.geo-tests figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column}
+.geo-tests svg{display:block;width:100%;height:auto}
+.geo-tests figcaption{margin-top:.5rem;font-size:.9rem;line-height:1.45;text-align:center}
+.geo-tests figcaption b{display:block;color:var(--green);font-size:1rem}
+.geo-tests figcaption span{color:var(--muted)}
+.geo-caption{font-size:.88rem;color:var(--muted);margin:0 0 1.6rem!important}
+.geo-note ul{margin:.4rem 0 0}
+@media (max-width:760px){.geo-tests{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
+.geo-table-std tbody th{white-space:normal;width:22%}

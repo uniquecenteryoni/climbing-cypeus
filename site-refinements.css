@@ -25,48 +25,68 @@
 html[dir="ltr"] .crashpad-inner { direction: ltr; }
 @media(max-width: 1100px) { .crashpad-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 18px; } .crashpad-personal { grid-column: 1 / -1; border: 0; padding: 0; } .crashpad-personal svg { width: 64px; } }
 @media(max-width: 650px) { .crashpad-inner { grid-template-columns: 1fr; text-align: center; gap: 22px; } .landing-page .crashpad-copy h3, .landing-page .crashpad-copy p { text-align: center !important; } .crashpad-cta { padding: 14px 18px; font-size: 17px; } .crashpad-personal strong { font-size: 20px; } .guide-section-nav { padding-block: 8px !important; } .guide-section-nav nav { gap: 8px !important; } .guide-section-nav a { padding: 8px 12px !important; } }
-.activity-jump-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .75rem;
-    margin-bottom: 2rem;
+.climbing-strips,
+.climbing-strip {
+    scroll-margin-top: 6rem;
 }
 
-.activity-jump-links a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: .5rem 1.125rem;
-    border: 1px solid #a2b79b;
-    border-radius: 999px;
-    color: var(--primary-color);
-    font-weight: 700;
-    text-decoration: none;
+.climbing-strip {
+    background: #f7f8f3;
 }
 
-.activity-jump-links a:hover,
-.activity-jump-links a:focus-visible {
-    background: #edf3e9;
-}
-
-.activity-sections .activity-section[id] {
-    padding: clamp(1rem, 3vw, 2.5rem);
-    scroll-margin-top: 8rem;
-    border: 1px solid #dce6d8;
-    border-radius: 1rem;
+.climbing-strip:nth-child(even) {
     background: #fff;
 }
 
-.activity-section[id] > .activity-header {
-    padding: clamp(1rem, 3vw, 2rem);
-    border-radius: .75rem;
-    background: #edf3e9;
+.climbing-strip-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 4vw, 3.75rem);
+    align-items: center;
+    padding-block: clamp(2rem, 5vw, 4rem);
 }
 
-.activity-section[id] > .pricing-box:last-child {
-    margin-bottom: 0;
+.climbing-strip-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.climbing-strip-copy h2 {
+    color: #173d2a;
+    font-size: clamp(1.65rem, 3.4vw, 2.7rem);
+    line-height: 1.15;
+    margin: 0 0 .75rem;
+}
+
+.climbing-strip-copy p {
+    max-width: 46ch;
+    font-size: 1.075rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+}
+
+.climbing-strip-copy a:focus-visible {
+    outline: 3px solid #b5d87a;
+    outline-offset: 4px;
+}
+
+@media (min-width: 720px) {
+    .climbing-strip-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .climbing-strip:nth-child(even) .climbing-strip-copy {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .climbing-strip:nth-child(even) .climbing-strip-photo {
+        grid-column: 2;
+        grid-row: 1;
+    }
 }
 
 .activity-content:has(.activity-video-frame) { align-items: center; }
@@ -77,7 +97,7 @@ html[dir="ltr"] .crashpad-inner { direction: ltr; }
 .activity-content:has(.activity-video-frame) .activity-text ul { margin-bottom: 0; }
 .clients-carousel { width: 100%; height: 100%; position: relative; touch-action: pan-y; background: #eef1e8; }
 .clients-carousel img[hidden] { display: none !important; }
-.activity-image .clients-carousel img { object-fit: cover; object-position: center; transform: none; }
+.activity-image .clients-carousel img { object-fit: contain; object-position: center; transform: none; }
 .clients-carousel > button { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; background: #ffffffed; color: #174b3a; border: 0; border-radius: 50%; font-size: 32px; cursor: pointer; box-shadow: 0 2px 12px #0002; }
 .clients-prev { inset-inline-start: 14px; }
 .clients-next { inset-inline-end: 14px; }

@@ -12,10 +12,10 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="הזמינו יום טיפוס צוקים או סנפלינג מודרך בקפריסין עם מדריך מוסמך וציוד מלא. פעילויות למתחילים, למשפחות ולמטפסים מנוסים.">
+    <meta name="description" content="מחפשים אטרקציות בפאפוס? גלו ימי טיפוס צוקים מודרכים בקפריסין לנוער, לזוגות ולמשפחות, ימי טיפוס פתוחים בתיאום מראש וקורסי הובלה למטפסים מנוסים.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://climbing-cyprus.com/activities">
-    <title>טיפוס צוקים מודרך בקפריסין | Climbing Cyprus</title>
+    <title>טיפוס צוקים בפאפוס ובקפריסין | ימי טיפוס וקורסי הובלה</title>
     
     <!-- Favicons for all browsers and devices -->
     <link rel="icon" type="image/webp" sizes="512x512" href="favicon.webp?v=20260819">
@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="tour-page.css">
     
     <!-- Load translations first -->
-    <script src="translations.js?v=20261116-2"></script>
+    <script src="translations.js?v=20261210"></script>
     
     <!-- Apply language settings immediately to prevent flash -->
     <script>
@@ -82,7 +82,7 @@
             height: 60vh;
             min-height: 400px;
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: center;
             overflow: hidden;
         }
@@ -102,7 +102,10 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(44, 95, 45, 0.5);
+            background: linear-gradient(to bottom,
+                transparent 45%,
+                rgba(17, 26, 19, .15) 68%,
+                rgba(17, 26, 19, .68));
         }
 
         .activities-hero-content {
@@ -110,18 +113,39 @@
             z-index: 2;
             text-align: center;
             color: white;
-            padding: var(--spacing-md);
+            padding: var(--spacing-md) var(--spacing-md) clamp(2rem, 5vh, 3.5rem);
         }
 
         .activities-hero-content h1 {
             font-size: 3rem;
             margin-bottom: var(--spacing-sm);
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, .85);
         }
 
         .activities-hero-content p {
             font-size: 1.5rem;
             margin-bottom: 0;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, .95);
+        }
+
+        @media (min-width: 721px) {
+            .activities-hero {
+                width: 100%;
+                max-width: 1488px;
+                margin-inline: auto;
+                align-items: center;
+            }
+
+            .activities-hero-content {
+                padding: var(--spacing-md);
+            }
+
+            .activities-hero-overlay {
+                background: radial-gradient(ellipse at center,
+                    rgba(17, 26, 19, .45),
+                    rgba(17, 26, 19, .19) 42%,
+                    transparent 74%);
+            }
         }
 
         .activity-sections {
@@ -346,7 +370,8 @@
     <link rel="alternate" hreflang="he" href="https://climbing-cyprus.com/activities">
     <link rel="alternate" hreflang="en" href="https://climbing-cyprus.com/en/activities">
     <link rel="alternate" hreflang="x-default" href="https://climbing-cyprus.com/activities">
-<link rel="stylesheet" href="site-refinements.css?v=20261116">
+<link rel="stylesheet" href="/quiz-integration.css?v=20261210-2">
+<link rel="stylesheet" href="site-refinements.css?v=20261210-4">
 <script src="clients-carousel.js" defer></script>
 </head>
 
@@ -382,30 +407,73 @@
 
     <!-- Hero Section -->
     <section class="activities-hero">
-        <img src="pics/Galerry/climb22.webp" alt="טיפוס צוקים בקפריסין" class="activities-hero-bg">
+        <picture>
+            <source media="(max-width: 720px)" srcset="/pics/climberguide/Episkopi.webp">
+            <img class="activities-hero-bg" src="/pics/climberguide/episkopi-hero-original.jpg" alt="מטפס על מצוק אפיסקופי בקפריסין" width="1488" height="992" fetchpriority="high">
+        </picture>
         <div class="activities-hero-overlay"></div>
         <div class="activities-hero-content">
-            <h1 data-i18n="activities-hero-title">טיפוס צוקים וסנפלינג בקפריסין</h1>
-            <p data-i18n="activities-hero-subtitle">ימי טיפוס וסנפלינג מודרכים בקפריסין, למתחילים, למשפחות ולמטפסים מנוסים</p>
+            <h1 data-i18n="activities-hero-title">טיפוס צוקים בקפריסין</h1>
+            <p data-i18n="activities-hero-subtitle">ימי טיפוס מודרכים באזור פאפוס ובקפריסין, וקורסי הובלה למטפסים מנוסים.</p>
         </div>
     </section>
 
-    <!-- Activities Sections -->
+    <section class="climbing-strips" id="climbing" aria-label="פעילויות טיפוס">
+        <article class="climbing-strip" id="youth-climbing">
+            <div class="container climbing-strip-inner">
+                <img class="climbing-strip-photo" src="/pics/Galerry/coverweb.webp" alt="קבוצת מטפסים במפגש למרגלות מצוק בקפריסין" width="1400" height="1049" style="object-position:center 65%" loading="lazy" decoding="async">
+                <div class="climbing-strip-copy">
+                    <h2>ימי טיפוס לנוער</h2>
+                    <p>יום טיפוס מודרך לבני ובנות נוער במצוק באזור פאפוס. מתנסים במסלולים לפי רמת הקבוצה, לומדים לעבוד יחד ומעודדים זה את זו על הסלע.</p>
+                    <a class="home-quiz-button" href="/?interest=climbing-day&amp;activity=%D7%99%D7%9E%D7%99+%D7%98%D7%99%D7%A4%D7%95%D7%A1+%D7%9C%D7%A0%D7%95%D7%A2%D7%A8#contact">לתיאום יום טיפוס לנוער</a>
+                </div>
+            </div>
+        </article>
+        <article class="climbing-strip" id="couples-climbing">
+            <div class="container climbing-strip-inner">
+                <img class="climbing-strip-photo" src="/pics/Galerry/couples-climbing-cyprus.webp" alt="גבר ואישה עם רתמות טיפוס מצטלמים יחד ליד המצוק" width="640" height="640" style="object-position:center 18%" loading="lazy" decoding="async">
+                <div class="climbing-strip-copy">
+                    <h2>ימי טיפוס לזוגות</h2>
+                    <p>זמן איכות לשניים על המצוק. מנסים משהו חדש יחד, מעודדים זה את זו וחולקים חוויה בטבע.</p>
+                    <a class="home-quiz-button" href="/?interest=climbing-day&amp;activity=%D7%99%D7%9E%D7%99+%D7%98%D7%99%D7%A4%D7%95%D7%A1+%D7%9C%D7%96%D7%95%D7%92%D7%95%D7%AA#contact">לתיאום יום טיפוס זוגי</a>
+                </div>
+            </div>
+        </article>
+        <article class="climbing-strip" id="family-climbing">
+            <div class="container climbing-strip-inner">
+                <img class="climbing-strip-photo" src="/pics/Galerry/family-climbing-upright.webp" alt="שני בני משפחה מטפסים על מסלולי סלע בחוץ" width="1080" height="1440" style="object-position:center 34%" loading="lazy" decoding="async">
+                <div class="climbing-strip-copy">
+                    <h2>ימי טיפוס למשפחות</h2>
+                    <p>אטרקציה למשפחות באזור פאפוס. ילדים מגיל 6 ומבוגרים מטפסים יחד, עם מסלולים שמותאמים לגיל ולניסיון.</p>
+                    <a class="home-quiz-button" href="/?interest=climbing-day&amp;activity=%D7%99%D7%9E%D7%99+%D7%98%D7%99%D7%A4%D7%95%D7%A1+%D7%9C%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA#contact">לתיאום יום טיפוס משפחתי</a>
+                </div>
+            </div>
+        </article>
+        <article class="climbing-strip" id="open-climbing-days">
+            <div class="container climbing-strip-inner">
+                <img class="climbing-strip-photo" src="/pics/Galerry/climbing-festival-group.webp" alt="יונתן ומשתתפי פסטיבל הטיפוס מצטלמים יחד בשטח" width="480" height="640" style="object-position:center 69%" loading="lazy" decoding="async">
+                <div class="climbing-strip-copy">
+                    <h2>ימי טיפוס פתוחים</h2>
+                    <p>כשמתקיים יום טיפוס פתוח, אפשר להצטרף לבד או עם חברים. מועדים יפורסמו כשייקבעו, וההשתתפות בתיאום מראש.</p>
+                    <a class="home-quiz-button" href="/?interest=climbing-day&amp;activity=%D7%99%D7%9E%D7%99+%D7%98%D7%99%D7%A4%D7%95%D7%A1+%D7%A4%D7%AA%D7%95%D7%97%D7%99%D7%9D#contact">לבירור מועדים</a>
+                </div>
+            </div>
+        </article>
+        <article class="climbing-strip" id="lead-climbing-courses">
+            <div class="container climbing-strip-inner">
+                <img class="climbing-strip-photo" src="/pics/Galerry/yotam-climbing-cyprus-2026-08-18.webp" alt="מטפס על מצוק גיר בקפריסין" width="1200" height="1600" style="object-position:center 40%" loading="lazy" decoding="async">
+                <div class="climbing-strip-copy">
+                    <h2>קורסי טיפוס הובלה למתקדמים</h2>
+                    <p>קורס מעשי על מצוקי קפריסין למטפסים בעלי ניסיון שרוצים ללמוד הובלה ואבטחת מוביל ולפתח עצמאות בטיפוס ספורטיבי.</p>
+                    <a class="home-quiz-button" href="/course-launch/">לפרטים על קורס הובלה</a>
+                </div>
+            </div>
+        </article>
+    </section>
+
     <section class="activity-sections">
         <div class="container">
-            <nav class="activity-jump-links" aria-label="ניווט בין הפעילויות">
-                <a href="#climbing">טיפוס צוקים</a>
-                <a href="#rappelling">סנפלינג</a>
-                <a href="#fun-days">חבילות משולבות</a>
-            </nav>
-
-            <!-- Rock Climbing Section -->
-            <div class="activity-section" id="climbing">
-                <div class="activity-header">
-                    <h2 data-i18n="activities-climbing-header">טיפוס צוקים מודרך</h2>
-                    <p data-i18n="activities-climbing-subheader">יום טיפוס בו נתמודד עם מסלולי טיפוס סלע כאשר המטפס מאובטח מלמעלה</p>
-                </div>
-
+            <div class="activity-section">
                 <div class="activity-content">
                     <div class="activity-image">
                         <div class="activity-video-frame">
@@ -438,8 +506,8 @@
                 <div class="activity-content">
                     <div class="activity-image">
                         <div class="clients-carousel" role="region" aria-label="מטפסים בכל הגילאים" tabindex="0">
-<img src="pics/Galerry/young-climbers-cyprus-2026-08-31.webp" alt="ילדים מטפסים בקפריסין"  loading="lazy">
-<img src="pics/Galerry/family-climbing-cyprus-2026-08-15.webp" alt="טיפוס משפחתי משותף" hidden loading="lazy">
+<img src="pics/Galerry/young-climbers-upright.webp" alt="ילדים מטפסים בקפריסין"  loading="lazy">
+<img src="pics/Galerry/family-climbing-upright.webp" alt="טיפוס משפחתי משותף" hidden loading="lazy">
 <img src="pics/Galerry/yotam-climbing-cyprus-2026-08-18.webp" alt="מטפס בוגר על מסלול סלע" hidden loading="lazy">
 <img src="pics/Galerry/ineia-climbing-2026-08-03.webp" alt="מטפסות צעירות באיניה" hidden loading="lazy">
 <img src="pics/Galerry/506063081_10238094923733485_799602026524901628_n.webp" alt="משפחה ומדריך למרגלות המצוק" hidden loading="lazy">
@@ -465,70 +533,6 @@
                     </div>
                     <a href="/#contact" class="cta-button" data-i18n="activities-climbing-book">הזמינו עכשיו</a>
                 </div>
-            </div>
-
-            <!-- Rappelling Section -->
-            <div class="activity-section" id="rappelling">
-                <div class="activity-header">
-                    <h2 data-i18n="activities-rappelling-header">סנפלינג</h2>
-                    <p data-i18n="activities-rappelling-subheader">חוויה אדרנלינית של גלישה בחבלים ממצוקים ומפלים מרהיבים</p>
-                </div>
-
-                <div class="activity-content">
-                    <div class="activity-image">
-                        <img src="pics/Galerry/rapelling.webp" alt="סנפלינג">
-                    </div>
-                    <div class="activity-text">
-                        <h3 data-i18n="activities-rappelling-challenge-title">אתגר מרגש ובטוח</h3>
-                        <p data-i18n="activities-rappelling-challenge-p">סנפלינג הוא אחת החוויות המרגשות ביותר שאפשר לעבור בטבע. גלישה מבוקרת במורד צוק או מפל תוך שליטה מלאה.</p>
-                        <ul>
-                            <li><i class="fas fa-check-circle"></i><span data-i18n="activities-rappelling-feature1">ציוד בטיחות מתקדם</span></li>
-                            <li><i class="fas fa-check-circle"></i><span data-i18n="activities-rappelling-feature2">הדרכה מקדימה מפורטת</span></li>
-                            <li><i class="fas fa-check-circle"></i><span data-i18n="activities-rappelling-feature3">ליווי צמוד של מדריך מוסמך</span></li>
-                            <li><i class="fas fa-check-circle"></i><span data-i18n="activities-rappelling-feature4">מתאים למתחילים ומתקדמים</span></li>
-                            <li><i class="fas fa-check-circle"></i><span data-i18n="activities-rappelling-feature5">נקודות סנפלינג מרהיבות</span></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="activity-content reverse">
-                    <div class="activity-text">
-                        <h3 data-i18n="activities-rappelling-locations-title">מיקומים ייחודיים</h3>
-                        <p data-i18n="activities-rappelling-locations-p1">קפריסין מציעה מגוון רחב של נקודות סנפלינג - ממפלי מים מרהיבים ועד צוקים בגובה עשרות מטרים מעל הים.</p>
-                        <p data-i18n="activities-rappelling-locations-p2">נבחר יחד את המיקום המתאים ביותר על פי רמתכם, מזג האוויר והעדפותיכם.</p>
-                    </div>
-                    <div class="activity-image">
-                        <img src="pics/Galerry/rapell2.webp" alt="סנפלינג במיקומים ייחודיים">
-                    </div>
-                </div>
-
-                <!-- Rappelling Pricing -->
-                <div class="pricing-box">
-                    <h3 data-i18n="activities-rappelling-pricing-title">מחירון סנפלינג</h3>
-                    <div class="price">
-                        <span class="currency">€</span>50
-                    </div>
-                    <p data-i18n="activities-rappelling-pricing-desc">מחיר למשתתף | מינימום 5 משתתפים | כולל ציוד מקצועי | הדרכה מלאה</p>
-                    <a href="/#contact" class="cta-button" data-contact-interest="rappelling" data-i18n="activities-rappelling-book">הזמינו עכשיו</a>
-                </div>
-            </div>
-
-            <!-- Combined Package -->
-            <div class="activity-section" id="fun-days">
-                <div class="activity-header">
-                    <h2 data-i18n="activities-combined-header">חבילות משולבות</h2>
-                    <p data-i18n="activities-combined-subheader">שלבו כמה פעילויות ליום הרפתקאות מושלם</p>
-                </div>
-
-                <div class="pricing-box" style="margin-bottom: var(--spacing-lg);">
-                    <h3 data-i18n="activities-combined-climbing-rappelling-title">חבילת טיפוס + סנפלינג</h3>
-                    <div class="price">
-                        <span class="currency">€</span>85
-                    </div>
-                    <p data-i18n="activities-combined-climbing-rappelling-desc">מחיר למשתתף | ליום מלא | כולל כל הציוד</p>
-                    <a href="/#contact" class="cta-button" data-i18n="activities-climbing-book">הזמינו עכשיו</a>
-                </div>
-
             </div>
 
             <!-- What's Included -->
@@ -568,8 +572,8 @@
 
     <section class="seo-support-section" aria-labelledby="activities-location-title">
         <div class="container">
-            <h2 id="activities-location-title">טיפוס צוקים וסנפלינג באזור פאפוס וקפריסין</h2>
-            <p>הפעילויות מתקיימות באתרי טבע ברחבי קפריסין, בהתאם למזג האוויר, לרמת המשתתפים ולמיקום הלינה. אפשר להזמין יום טיפוס למתחילים, סנפלינג, או חבילה משולבת עם מדריך מוסמך, ציוד בטיחות מלא ותיאום אישי מראש.</p>
+            <h2 id="activities-location-title">אטרקציות בטבע באזור פאפוס ובקפריסין</h2>
+            <p>אם אתם מחפשים פעילות בחוץ בחופשה בפאפוס, יום טיפוס צוקים הוא הזדמנות להכיר את המצוקים והנופים של מערב קפריסין. נבחר את אתר הטיפוס לפי מקום הלינה שלכם, רמת המשתתפים ומזג האוויר. ימי הטיפוס כוללים הדרכה וציוד טיפוס.</p>
             <nav class="seo-support-links" aria-label="עמודים קשורים">
                 <a href="/course-launch/">קורס טיפוס הובלה בקפריסין</a>
                 <a href="/equipment">השכרת ציוד טיפוס בקפריסין</a>
@@ -587,6 +591,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20261116"></script>
+    <script src="script.js?v=20261210"></script>
 </body>
 </html>

@@ -13,10 +13,10 @@
     </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="Book guided rock climbing or rappelling in Cyprus with a certified instructor and full equipment. Outdoor sessions for beginners, families and experienced climbers." name="description"/>
+<meta name="description" content="Looking for outdoor activities in Paphos? Explore guided rock climbing in Cyprus for teens, couples and families, open climbing days by prior arrangement and lead climbing courses.">
 <meta content="index, follow, max-image-preview:large" name="robots"/>
 <link href="https://climbing-cyprus.com/en/activities" rel="canonical"/>
-<title>Guided Rock Climbing in Cyprus | Climbing Cyprus</title>
+<title>Rock Climbing in Paphos and Cyprus | Guided Days &amp; Lead Courses</title>
 <!-- Favicons for all browsers and devices -->
 <link href="../favicon.webp?v=20260819" rel="icon" sizes="512x512" type="image/webp"/>
 <link href="../favicon.webp?v=20260819" rel="apple-touch-icon" sizes="512x512"/>
@@ -25,7 +25,7 @@
 <link href="../style.css?v=20261008-2" rel="stylesheet"/>
 <link href="../tour-page.css" rel="stylesheet"/>
 <!-- Load translations first -->
-<script src="../translations.js?v=20261116-2"></script>
+<script src="../translations.js?v=20261210-5"></script>
 <!-- Apply language settings immediately to prevent flash -->
 <script>
         (function() {
@@ -78,7 +78,7 @@
             height: 60vh;
             min-height: 400px;
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: center;
             overflow: hidden;
         }
@@ -98,7 +98,10 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(44, 95, 45, 0.5);
+            background: linear-gradient(to bottom,
+                transparent 45%,
+                rgba(17, 26, 19, .15) 68%,
+                rgba(17, 26, 19, .68));
         }
 
         .activities-hero-content {
@@ -106,18 +109,39 @@
             z-index: 2;
             text-align: center;
             color: white;
-            padding: var(--spacing-md);
+            padding: var(--spacing-md) var(--spacing-md) clamp(2rem, 5vh, 3.5rem);
         }
 
         .activities-hero-content h1 {
             font-size: 3rem;
             margin-bottom: var(--spacing-sm);
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, .85);
         }
 
         .activities-hero-content p {
             font-size: 1.5rem;
             margin-bottom: 0;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, .95);
+        }
+
+        @media (min-width: 721px) {
+            .activities-hero {
+                width: 100%;
+                max-width: 1488px;
+                margin-inline: auto;
+                align-items: center;
+            }
+
+            .activities-hero-content {
+                padding: var(--spacing-md);
+            }
+
+            .activities-hero-overlay {
+                background: radial-gradient(ellipse at center,
+                    rgba(17, 26, 19, .45),
+                    rgba(17, 26, 19, .19) 42%,
+                    transparent 74%);
+            }
         }
 
         .activity-sections {
@@ -341,7 +365,8 @@
 <link href="https://climbing-cyprus.com/activities" hreflang="he" rel="alternate"/>
 <link href="https://climbing-cyprus.com/en/activities" hreflang="en" rel="alternate"/>
 <link href="https://climbing-cyprus.com/activities" hreflang="x-default" rel="alternate"/>
-<link rel="stylesheet" href="../site-refinements.css?v=20261116">
+<link rel="stylesheet" href="/quiz-integration.css?v=20261210-2">
+<link rel="stylesheet" href="../site-refinements.css?v=20261210-4">
 <script src="../clients-carousel.js" defer></script>
 </head>
 <body class="activities-page">
@@ -372,28 +397,72 @@
 </nav>
 <!-- Hero Section -->
 <section class="activities-hero">
-<img alt="Rock climbing in Cyprus" class="activities-hero-bg" src="../pics/Galerry/climb22.webp"/>
+<picture>
+    <source media="(max-width: 720px)" srcset="/pics/climberguide/Episkopi.webp">
+    <img class="activities-hero-bg" src="/pics/climberguide/episkopi-hero-original.jpg" alt="Rock climber on the Episkopi crag in Cyprus" width="1488" height="992" fetchpriority="high">
+</picture>
 <div class="activities-hero-overlay"></div>
 <div class="activities-hero-content">
-<h1 data-i18n="activities-hero-title">Rock Climbing and Rappelling in Cyprus</h1>
-<p data-i18n="activities-hero-subtitle">Guided climbing and rappelling in Cyprus for beginners, families and experienced climbers</p>
+<h1 data-i18n="activities-hero-title">Rock Climbing in Cyprus</h1>
+<p data-i18n="activities-hero-subtitle">Guided climbs and lead courses near Paphos.</p>
 </div>
 </section>
-<!-- Activities Sections -->
+<section class="climbing-strips" id="climbing" aria-label="Climbing activities">
+    <article class="climbing-strip" id="youth-climbing">
+        <div class="container climbing-strip-inner">
+            <img class="climbing-strip-photo" src="/pics/Galerry/coverweb.webp" alt="A group gathered at the foot of a climbing crag in Cyprus" width="1400" height="1049" style="object-position:center 65%" loading="lazy" decoding="async">
+            <div class="climbing-strip-copy">
+                <h2>Climbing for Teens</h2>
+                <p>A guided day near Paphos with routes matched to the group’s experience.</p>
+                <a class="home-quiz-button" href="/en/?interest=climbing-day&amp;activity=Climbing+for+Teens#contact">Plan a group day</a>
+            </div>
+        </div>
+    </article>
+    <article class="climbing-strip" id="couples-climbing">
+        <div class="container climbing-strip-inner">
+            <img class="climbing-strip-photo" src="/pics/Galerry/couples-climbing-cyprus.webp" alt="A man and woman in climbing harnesses posing together by the crag" width="640" height="640" style="object-position:center 18%" loading="lazy" decoding="async">
+            <div class="climbing-strip-copy">
+                <h2>Climbing for Couples</h2>
+                <p>Try something new together on a guided outdoor climb.</p>
+                <a class="home-quiz-button" href="/en/?interest=climbing-day&amp;activity=Climbing+for+Couples#contact">Plan your climb</a>
+            </div>
+        </div>
+    </article>
+    <article class="climbing-strip" id="family-climbing">
+        <div class="container climbing-strip-inner">
+            <img class="climbing-strip-photo" src="/pics/Galerry/family-climbing-upright.webp" alt="Two family members climbing outdoor rock routes" width="1080" height="1440" style="object-position:center 34%" loading="lazy" decoding="async">
+            <div class="climbing-strip-copy">
+                <h2>Family Climbing</h2>
+                <p>Climb together near Paphos. We’ll pick routes for adults and kids ages 6 and up.</p>
+                <a class="home-quiz-button" href="/en/?interest=climbing-day&amp;activity=Family+Climbing#contact">Plan a family climb</a>
+            </div>
+        </div>
+    </article>
+    <article class="climbing-strip" id="open-climbing-days">
+        <div class="container climbing-strip-inner">
+            <img class="climbing-strip-photo" src="/pics/Galerry/climbing-festival-group.webp" alt="Yonatan and the climbing festival group posing together outdoors" width="480" height="640" style="object-position:center 69%" loading="lazy" decoding="async">
+            <div class="climbing-strip-copy">
+                <h2>Open Climbing Days</h2>
+                <p>Join on your own or with friends. We’ll post dates once confirmed. Book ahead to join.</p>
+                <a class="home-quiz-button" href="/en/?interest=climbing-day&amp;activity=Open+Climbing+Days#contact">Ask about dates</a>
+            </div>
+        </div>
+    </article>
+    <article class="climbing-strip" id="lead-climbing-courses">
+        <div class="container climbing-strip-inner">
+            <img class="climbing-strip-photo" src="/pics/Galerry/yotam-climbing-cyprus-2026-08-18.webp" alt="A climber on a limestone crag in Cyprus" width="1200" height="1600" style="object-position:center 40%" loading="lazy" decoding="async">
+            <div class="climbing-strip-copy">
+                <h2>Lead Climbing Courses</h2>
+                <p>Already climb? Learn to lead and belay on Cyprus crags and build confidence climbing outdoors.</p>
+                <a class="home-quiz-button" href="/en/course">View course details</a>
+            </div>
+        </div>
+    </article>
+</section>
+
 <section class="activity-sections">
 <div class="container">
-<nav class="activity-jump-links" aria-label="Jump to an activity">
-    <a href="#climbing">Rock Climbing</a>
-    <a href="#rappelling">Rappelling</a>
-    <a href="#fun-days">Combined Packages</a>
-</nav>
-
-<!-- Rock Climbing Section -->
-<div class="activity-section" id="climbing">
-<div class="activity-header">
-<h2 data-i18n="activities-climbing-header">Guided Rock Climbing</h2>
-<p data-i18n="activities-climbing-subheader">A climbing day where we tackle rock climbing routes with top-rope safety</p>
-</div>
+<div class="activity-section">
 <div class="activity-content">
 <div class="activity-image">
 <div class="activity-video-frame">
@@ -401,21 +470,21 @@
 </div>
 </div>
 <div class="activity-text">
-<h3 data-i18n="activities-climbing-experience-title">An experiential day combining challenge and empowerment</h3>
+<h3 data-i18n="activities-climbing-experience-title">Your Climbing Day</h3>
 <ul>
-<li><i class="fas fa-check-circle"></i><span data-i18n="activities-climbing-feature1">Suitable for the whole family</span></li>
-<li><i class="fas fa-check-circle"></i><span data-i18n="activities-climbing-feature2">No previous experience required</span></li>
-<li><i class="fas fa-check-circle"></i><span data-i18n="activities-climbing-feature3">Full professional equipment included</span></li>
-<li><i class="fas fa-check-circle"></i><span data-i18n="activities-climbing-feature4">Professional and personal instruction</span></li>
-<li><i class="fas fa-check-circle"></i><span data-i18n="activities-climbing-feature5">Top-rope safety for maximum security</span></li>
+<li><i class="fas fa-check-circle"></i><span data-i18n="activities-climbing-feature1">Family-friendly routes</span></li>
+<li><i class="fas fa-check-circle"></i><span data-i18n="activities-climbing-feature2">No experience needed</span></li>
+<li><i class="fas fa-check-circle"></i><span data-i18n="activities-climbing-feature3">All climbing gear included</span></li>
+<li><i class="fas fa-check-circle"></i><span data-i18n="activities-climbing-feature4">Coaching from a certified guide</span></li>
+<li><i class="fas fa-check-circle"></i><span data-i18n="activities-climbing-feature5">Guided top-rope climbing</span></li>
 </ul>
 </div>
 </div>
 <div class="activity-content reverse">
 <div class="activity-text">
-<h3 data-i18n="activities-climbing-sites-title">Spectacular Climbing Sites</h3>
-<p data-i18n="activities-climbing-sites-p1">Together we'll choose, according to weather, your location and preferences, the suitable climbing destination where we'll spend our day together.</p>
-<p data-i18n="activities-climbing-sites-p2">Cyprus climbing sites are mostly in simply breathtaking locations! The cliffs are situated at stunning viewpoints with views of the Mediterranean Sea and mountains.</p>
+<h3 data-i18n="activities-climbing-sites-title">Where We Climb</h3>
+<p data-i18n="activities-climbing-sites-p1">We’ll pick a crag based on your experience, where you’re staying and the weather.</p>
+<p data-i18n="activities-climbing-sites-p2">Climb outdoors with views of the sea or mountains.</p>
 </div>
 <div class="activity-image">
 <img alt="Climbing locations" src="../pics/Galerry/climb1.webp"/>
@@ -424,17 +493,17 @@
 <div class="activity-content">
 <div class="activity-image">
 <div class="clients-carousel" role="region" aria-label="Climbing for all ages" tabindex="0">
-<img src="../pics/Galerry/young-climbers-cyprus-2026-08-31.webp" alt="Children climbing in Cyprus"  loading="lazy">
-<img src="../pics/Galerry/family-climbing-cyprus-2026-08-15.webp" alt="Family climbing together" hidden loading="lazy">
+<img src="../pics/Galerry/young-climbers-upright.webp" alt="Children climbing in Cyprus"  loading="lazy">
+<img src="../pics/Galerry/family-climbing-upright.webp" alt="Family climbing together" hidden loading="lazy">
 <img src="../pics/Galerry/yotam-climbing-cyprus-2026-08-18.webp" alt="Adult climber on a rock route" hidden loading="lazy">
 <img src="../pics/Galerry/ineia-climbing-2026-08-03.webp" alt="Young climbers at Ineia" hidden loading="lazy">
 <img src="../pics/Galerry/506063081_10238094923733485_799602026524901628_n.webp" alt="Family and guide at the crag" hidden loading="lazy">
 <button class="clients-prev" type="button" aria-label="Previous photo">‹</button><button class="clients-next" type="button" aria-label="Next photo">›</button><div class="clients-dots"><button type="button" aria-label="Photo 1" aria-pressed="true"></button><button type="button" aria-label="Photo 2" aria-pressed="false"></button><button type="button" aria-label="Photo 3" aria-pressed="false"></button><button type="button" aria-label="Photo 4" aria-pressed="false"></button><button type="button" aria-label="Photo 5" aria-pressed="false"></button></div><span class="clients-count" aria-live="polite">1 / 5</span></div>
 </div>
 <div class="activity-text">
-<h3 data-i18n="activities-climbing-ages-title">Suitable for All Ages</h3>
-<p data-i18n="activities-climbing-ages-p1">There are climbing routes for all levels and we have all the appropriate equipment so each of you can try, challenge yourself and enjoy the experience of climbing in nature.</p>
-<p data-i18n="activities-climbing-ages-p2">From age 6 to 99 - everyone can try climbing! Our guide will adapt the routes and challenges to each participant personally.</p>
+<h3 data-i18n="activities-climbing-ages-title">Climbing for Ages 6 and Up</h3>
+<p data-i18n="activities-climbing-ages-p1">We’ll find a route that suits your skill level.</p>
+<p data-i18n="activities-climbing-ages-p2">Your guide will adjust the challenge as you go.</p>
 </div>
 </div>
 <!-- Climbing Pricing -->
@@ -451,67 +520,10 @@
 <a class="cta-button" data-i18n="activities-climbing-book" href="/en/#contact">Book Now</a>
 </div>
 </div>
-<!-- Rappelling Section -->
-<div class="activity-section" id="rappelling">
-<div class="activity-header">
-<h2 data-i18n="activities-rappelling-header">Rappelling</h2>
-<p data-i18n="activities-rappelling-subheader">An adrenaline experience of rope descent from spectacular cliffs and waterfalls</p>
-</div>
-<div class="activity-content">
-<div class="activity-image">
-<img alt="Rappelling" src="../pics/Galerry/rapelling.webp"/>
-</div>
-<div class="activity-text">
-<h3 data-i18n="activities-rappelling-challenge-title">An Exciting and Safe Challenge</h3>
-<p data-i18n="activities-rappelling-challenge-p">Rappelling is one of the most exciting experiences you can have in nature. Controlled descent down a cliff or waterfall with full control.</p>
-<ul>
-<li><i class="fas fa-check-circle"></i><span data-i18n="activities-rappelling-feature1">Advanced safety equipment</span></li>
-<li><i class="fas fa-check-circle"></i><span data-i18n="activities-rappelling-feature2">Detailed preliminary instruction</span></li>
-<li><i class="fas fa-check-circle"></i><span data-i18n="activities-rappelling-feature3">Close supervision by a certified climbing guide</span></li>
-<li><i class="fas fa-check-circle"></i><span data-i18n="activities-rappelling-feature4">Suitable for beginners and advanced</span></li>
-<li><i class="fas fa-check-circle"></i><span data-i18n="activities-rappelling-feature5">Spectacular rappelling points</span></li>
-</ul>
-</div>
-</div>
-<div class="activity-content reverse">
-<div class="activity-text">
-<h3 data-i18n="activities-rappelling-locations-title">Unique Locations</h3>
-<p data-i18n="activities-rappelling-locations-p1">Cyprus offers a wide variety of rappelling spots - from spectacular waterfalls to cliffs tens of meters above the sea.</p>
-<p data-i18n="activities-rappelling-locations-p2">We will choose together the most suitable location according to your level, weather and preferences.</p>
-</div>
-<div class="activity-image">
-<img alt="Rappelling in unique locations" src="../pics/Galerry/rapell2.webp"/>
-</div>
-</div>
-<!-- Rappelling Pricing -->
-<div class="pricing-box">
-<h3 data-i18n="activities-rappelling-pricing-title">Rappelling Pricing</h3>
-<div class="price">
-<span class="currency">€</span>50
-                    </div>
-<p data-i18n="activities-rappelling-pricing-desc">Price per participant | Minimum 5 participants | Including professional equipment | Full instruction</p>
-<a class="cta-button" data-contact-interest="rappelling" data-i18n="activities-rappelling-book" href="/en/#contact">Book Now</a>
-</div>
-</div>
-<!-- Combined Package -->
-<div class="activity-section" id="fun-days">
-<div class="activity-header">
-<h2 data-i18n="activities-combined-header">Combined Packages</h2>
-<p data-i18n="activities-combined-subheader">Combine several activities for a perfect adventure day</p>
-</div>
-<div class="pricing-box" style="margin-bottom: var(--spacing-lg);">
-<h3 data-i18n="activities-combined-climbing-rappelling-title">Climbing + Rappelling Package</h3>
-<div class="price">
-<span class="currency">€</span>85
-                    </div>
-<p data-i18n="activities-combined-climbing-rappelling-desc">Price per participant | Full day | Including all equipment</p>
-<a class="cta-button" data-i18n="activities-climbing-book" href="/en/#contact">Book Now</a>
-</div>
-</div>
 <!-- What's Included -->
 <div class="activity-section">
 <div class="activity-header">
-<h2 data-i18n="activities-included-header">What's Included in Every Activity?</h2>
+<h2 data-i18n="activities-included-header">What’s Included</h2>
 </div>
 <div class="tour-content-grid">
 <div class="tour-main-content">
@@ -524,7 +536,7 @@
 </ul>
 </div>
 </div>
-<h2 class="activity-subheading" data-i18n="activities-bring-header">What to Bring?</h2>
+<h2 class="activity-subheading" data-i18n="activities-bring-header">What to Bring</h2>
 <div class="tour-content-grid bring-content-grid">
 <div class="tour-main-content">
 <ul class="tour-highlights-list">
@@ -542,8 +554,8 @@
 </section>
 <section class="seo-support-section" aria-labelledby="activities-location-title">
 <div class="container">
-<h2 id="activities-location-title">Rock climbing and rappelling near Paphos, Cyprus</h2>
-<p>Activities take place at outdoor locations across Cyprus, selected according to the weather, your experience and where you are staying. Book a beginner climbing day, rappelling experience or combined adventure with a certified guide, full safety equipment and personal planning.</p>
+<h2 id="activities-location-title">Outdoor activities near Paphos and across Cyprus</h2>
+<p>Explore the cliffs of western Cyprus on a guided climbing day near Paphos. Instruction and gear are included.</p>
 <nav class="seo-support-links" aria-label="Related pages">
 <a href="/en/course">Lead climbing course in Cyprus</a>
 <a href="/en/equipment">Gear rental in Cyprus</a>
@@ -559,6 +571,6 @@
 <p>© 2026 Climbing Cyprus. All rights reserved.</p>
 </div>
 </footer>
-<script src="../script.js?v=20261116"></script>
+<script src="../script.js?v=20261210"></script>
 </body>
 </html>

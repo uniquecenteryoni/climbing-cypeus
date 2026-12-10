@@ -85,8 +85,8 @@ function upgradeCompactFooter() {
     const isEnglish = document.documentElement.lang === 'en' || window.location.pathname.startsWith('/en/');
     const home = isEnglish ? '/en/' : '/';
     const labels = isEnglish
-        ? { tagline: 'Rock climbing, rappelling and equipment rental in Cyprus', links: 'Explore', tours: 'Activities', course: 'Lead climbing course', gear: 'Equipment rental', contact: 'Contact', admin: 'Admin panel', social: 'Follow Climbing Cyprus', rights: 'All rights reserved' }
-        : { tagline: 'טיפוס צוקים, סנפלינג והשכרת ציוד בקפריסין', links: 'לגלות', tours: 'פעילויות', course: 'קורס טיפוס הובלה', gear: 'השכרת ציוד', contact: 'יצירת קשר', admin: 'פאנל ניהול', social: 'עקבו אחרי Climbing Cyprus', rights: 'כל הזכויות שמורות' };
+        ? { tagline: 'Rock climbing, lead courses and gear rental in Cyprus', links: 'Explore', tours: 'Activities', course: 'Lead climbing course', gear: 'Equipment rental', contact: 'Contact', admin: 'Admin panel', social: 'Follow Climbing Cyprus', rights: 'All rights reserved' }
+        : { tagline: 'טיפוס צוקים, קורסי הובלה והשכרת ציוד בקפריסין', links: 'לגלות', tours: 'פעילויות', course: 'קורס טיפוס הובלה', gear: 'השכרת ציוד', contact: 'יצירת קשר', admin: 'פאנל ניהול', social: 'עקבו אחרי Climbing Cyprus', rights: 'כל הזכויות שמורות' };
 
     const container = document.createElement('div');
     container.className = 'container';
@@ -1274,7 +1274,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.activity-btn').forEach(button => {
         button.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
-            if (href && href.includes('#contact')) {
+            if (href && href.includes('#contact') && !new URL(href, window.location.href).searchParams.has('activity')) {
                 e.preventDefault();
                 const activityCard = this.closest('.activity-card');
                 const activityTitle = activityCard ? activityCard.querySelector('h3').textContent : '';

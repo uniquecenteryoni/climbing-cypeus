@@ -39,7 +39,7 @@
         const enUrl = `${origin}${pagePathForLanguage('en')}`;
         addOrReplaceLink('alternate', 'he', heUrl);
         addOrReplaceLink('alternate', 'en', enUrl);
-        addOrReplaceLink('alternate', 'x-default', heUrl);
+        addOrReplaceLink('alternate', 'x-default', enUrl);
 
         let canonical = document.head.querySelector('link[rel="canonical"]');
         if (!canonical) {

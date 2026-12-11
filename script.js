@@ -23,7 +23,7 @@ function updateLanguageSeoLinks() {
     const origin = window.location.origin;
     const heUrl = `${origin}${pagePathForLanguage('he')}`;
     const enUrl = `${origin}${pagePathForLanguage('en')}`;
-    [['he', heUrl], ['en', enUrl], ['x-default', heUrl]].forEach(([lang, href]) => {
+    [['he', heUrl], ['en', enUrl], ['x-default', enUrl]].forEach(([lang, href]) => {
         let link = document.head.querySelector(`link[rel="alternate"][hreflang="${lang}"]`);
         if (!link) {
             link = document.createElement('link');

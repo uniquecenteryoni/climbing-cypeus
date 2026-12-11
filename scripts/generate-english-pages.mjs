@@ -31,7 +31,7 @@ function rewriteEnglishSeo(html, page) {
   const alternateLinks = `
     <link rel="alternate" hreflang="he" href="https://climbing-cyprus.com${hebrewPath}">
     <link rel="alternate" hreflang="en" href="https://climbing-cyprus.com${publicPath}">
-    <link rel="alternate" hreflang="x-default" href="https://climbing-cyprus.com${hebrewPath}">`;
+    <link rel="alternate" hreflang="x-default" href="https://climbing-cyprus.com${publicPath}">`;
   const rewritten = html
     .replace(/<meta name="description" content="[^"]*">/i,
       '<meta name="description" content="Rock climbing in Cyprus, guided climbing tours, rappelling, gear rental and lead climbing courses with Climbing Cyprus.">')
@@ -66,7 +66,7 @@ function addHebrewSeo(html, page) {
   const alternateLinks = `
     <link rel="alternate" hreflang="he" href="https://climbing-cyprus.com${hebrewPath}">
     <link rel="alternate" hreflang="en" href="https://climbing-cyprus.com/en${hebrewPath}">
-    <link rel="alternate" hreflang="x-default" href="https://climbing-cyprus.com${hebrewPath}">`;
+    <link rel="alternate" hreflang="x-default" href="https://climbing-cyprus.com/en${hebrewPath}">`;
   const canonical = html.includes('rel="canonical"')
     ? ''
     : `\n    <link rel="canonical" href="https://climbing-cyprus.com${hebrewPath}">`;

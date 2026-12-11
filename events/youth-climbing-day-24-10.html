@@ -25,6 +25,7 @@
     .feedback-dialog{width:min(92vw,460px);border:0;border-radius:24px;padding:0;color:var(--ink);background:#fff;box-shadow:0 28px 90px #061a2a55;text-align:center}.feedback-dialog::backdrop{background:#0c2035a6;backdrop-filter:blur(4px)}.feedback-panel{padding:34px 30px 28px}.feedback-icon{width:66px;height:66px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:#e6f5ed;color:#21834b;font-size:34px;font-weight:800}.feedback-dialog[data-state="error"] .feedback-icon{background:#fff0e8;color:#c6531b}.feedback-title{font:800 27px/1.25 Rubik;margin:0 0 10px;color:var(--navy)}.feedback-message{font-size:17px;line-height:1.6;color:var(--muted);margin:0}.feedback-close{margin-top:24px;min-width:140px;border:0;border-radius:11px;padding:12px 20px;background:var(--navy);color:#fff;font:700 16px Heebo;cursor:pointer}.feedback-close:hover{background:#1c4668}.feedback-dialog[open]{animation:feedback-in .18s ease-out}@keyframes feedback-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
     @media(max-width:760px){.page{padding:16px 14px 40px}.hero{grid-template-columns:1fr;gap:24px}.hero-copy{order:-1}.poster{max-height:640px;object-fit:cover;object-position:top}.form-card{padding:22px 16px;margin-top:30px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
   </style>
+<link rel="stylesheet" href="/site-polish.css?v=20261211">
 </head>
 <body>
   <main class="page">
@@ -89,5 +90,6 @@
     form.addEventListener('submit',async e=>{e.preventDefault();const ages=[...document.querySelectorAll('.child-age')].map(input=>input.value.trim());document.getElementById('childAgesValue').value=ages.join(', ');const btn=form.querySelector('.submit');btn.disabled=true;btn.textContent=translations[language].sending;try{const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!res.ok)throw new Error('submit');const result=await res.json();if(!result||result.ok!==true)throw new Error('submit');if(window.recordSiteLead)window.recordSiteLead({name:form.elements.namedItem('name').value,email:form.elements.namedItem('email').value,phone:form.elements.namedItem('phone').value,type:'event',event:'יום טיפוס לנוער',child_ages:ages.join(', '),interest:'הרשמה לאירוע',message:form.elements.namedItem('message').value,status:'חדש'});btn.textContent=translations[language].sentTitle;showFeedback('success');}catch(_){btn.disabled=false;btn.textContent=translations[language].retry;showFeedback('error');}});
   </script>
   <script src="/site-form-submit.js?v=20261020"></script>
+<script src="/site-polish.js?v=20261211" defer></script>
 </body>
 </html>

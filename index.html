@@ -161,7 +161,7 @@
     </script>
     
     <!-- Load translations first -->
-    <script src="translations.js?v=20261210"></script>
+    <script src="translations.js?v=20261211"></script>
     
     <!-- Apply language settings immediately to prevent flash -->
     <script>
@@ -231,6 +231,7 @@
 <link rel="stylesheet" href="site-refinements.css?v=20261210-3">
 <link rel="stylesheet" href="promo-strips.css?v=20261003-1">
 <link rel="stylesheet" href="/contact-panel.css?v=20261208-1">
+<link rel="stylesheet" href="/site-polish.css?v=20261211">
 </head>
 
 <body class="landing-page homepage">
@@ -264,9 +265,13 @@
     <section id="home" class="hero">
         <div class="hero-overlay"></div>
         <div class="hero-content">
+            <span class="hero-kicker" data-i18n="hero-kicker">טיפוס בטבע · פאפוס, קפריסין</span>
             <h1 class="hero-seo-title" data-i18n="hero-title">טיפוס צוקים<br><span class="hero-accent">בקפריסין</span></h1>
-            <p data-i18n="hero-subtitle">טיפוס צוקים מודרך לכל הרמות, עם מדריך מוסמך.</p>
-            <a href="#contact" class="cta-button" data-i18n="hero-cta">קבעו יום טיפוס</a>
+            <p class="hero-lead" data-i18n="hero-subtitle">ימי טיפוס מודרכים על המצוקים היפים של האי, לזוגות, למשפחות ולקבוצות. מהפעם הראשונה על הסלע ועד מטפסים מנוסים.</p>
+            <div class="hero-actions">
+                <a href="/activities#climbing" class="cta-button hero-primary" data-i18n="hero-cta">גלו את יום הטיפוס</a>
+                <a href="#contact" class="hero-secondary" data-i18n="hero-cta-secondary">יש לכם שאלה?</a>
+            </div>
         </div>
             <div class="hero-features" aria-label="יתרונות הפעילות">
             <div class="hero-feature"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43s14-13 14-24A14 14 0 0 0 10 19c0 11 14 24 14 24Z"/><circle cx="24" cy="19" r="4"/></svg><span data-i18n="hero-feature-locations">מקומות נבחרים</span></div>
@@ -685,7 +690,7 @@
     </footer>
 
     <script src="/lead-tracking.js?v=20261007"></script>
-    <script src="script.js?v=20261210"></script>
+    <script src="script.js?v=20261211"></script>
     <script>
         // Handle contact form submission with custom success message
         document.addEventListener('DOMContentLoaded', function() {
@@ -789,5 +794,6 @@
 
 <script async src="https://www.instagram.com/embed.js"></script>
 <script src="/site-form-submit.js?v=20261020"></script>
+<script src="/site-polish.js?v=20261211" defer></script>
 </body>
 </html>

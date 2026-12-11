@@ -35,8 +35,10 @@ const translations = {
         
         // Hero section
         "hero-title": "טיפוס צוקים<br><span class=\"hero-accent\">בקפריסין</span>",
-        "hero-subtitle": "טיפוס צוקים מודרך לכל הרמות, עם מדריך מוסמך.",
-        "hero-cta": "קבעו יום טיפוס",
+        "hero-kicker": "טיפוס בטבע · פאפוס, קפריסין",
+        "hero-subtitle": "ימי טיפוס מודרכים על המצוקים היפים של האי, לזוגות, למשפחות ולקבוצות. מהפעם הראשונה על הסלע ועד מטפסים מנוסים.",
+        "hero-cta": "גלו את יום הטיפוס",
+        "hero-cta-secondary": "יש לכם שאלה?",
         "hero-feature-locations": "מקומות נבחרים",
         "hero-feature-equipment": "כל הציוד כלול",
         "hero-feature-all": "מתאים לכולם",
@@ -660,8 +662,10 @@ const translations = {
         
         // Hero section
         "hero-title": "ROCK CLIMBING<br><span class=\"hero-accent\">in Cyprus</span>",
-        "hero-subtitle": "Guided rock climbing for every level, with a certified local instructor.",
-        "hero-cta": "Book Your Climbing Day",
+        "hero-kicker": "Outdoor climbing · Paphos, Cyprus",
+        "hero-subtitle": "Guided climbing days on the island's most beautiful crags, for couples, families and groups. From your first time on rock to experienced climbers.",
+        "hero-cta": "Explore a Climbing Day",
+        "hero-cta-secondary": "Have a question?",
         "hero-feature-locations": "Selected locations",
         "hero-feature-equipment": "All equipment included",
         "hero-feature-all": "Suitable for everyone",

@@ -360,16 +360,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
     // Smooth scrolling for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    // Hrefs can be rewritten after binding (e.g. "#gallery" -> "/#gallery"),
+    // so resolve the link at click time and only intercept same-page anchors.
+    document.querySelectorAll('a[href*="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
+            const url = new URL(this.getAttribute('href'), window.location.href);
+            const samePage = url.origin === window.location.origin
+                && url.pathname.replace(/\/index(\.html)?$/, '/') === window.location.pathname.replace(/\/index(\.html)?$/, '/')
+                && (url.search === '' || url.search === window.location.search);
+            if (!samePage || url.hash.length < 2) return;
+            const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+            if (!target) return;
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            history.replaceState(null, '', url.hash);
         });
     });
 

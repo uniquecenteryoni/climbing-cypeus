@@ -161,7 +161,7 @@
     }
     </script>
 <!-- Load translations first -->
-<script src="../translations.js?v=20261210-6"></script>
+<script src="../translations.js?v=20261211"></script>
 <!-- Apply language settings immediately to prevent flash -->
 <script>
         (function() {
@@ -229,6 +229,7 @@
 <link rel="stylesheet" href="../site-refinements.css?v=20261210-3">
 <link rel="stylesheet" href="../promo-strips.css?v=20261003-1">
 <link rel="stylesheet" href="/contact-panel.css?v=20261208-1">
+<link rel="stylesheet" href="/site-polish.css?v=20261211">
 </head>
 <body class="landing-page homepage">
 <!-- Navigation -->
@@ -260,9 +261,13 @@
 <section class="hero" id="home">
 <div class="hero-overlay"></div>
 <div class="hero-content">
+<span class="hero-kicker" data-i18n="hero-kicker">Outdoor climbing · Paphos, Cyprus</span>
 <h1 class="hero-seo-title" data-i18n="hero-title">ROCK CLIMBING<br/><span class="hero-accent">in Cyprus</span></h1>
-<p data-i18n="hero-subtitle">Guided rock climbing for every level, with a certified local instructor.</p>
-<a class="cta-button" data-i18n="hero-cta" href="#contact">Book Your Climbing Day</a>
+<p class="hero-lead" data-i18n="hero-subtitle">Guided climbing days on the island's most beautiful crags, for couples, families and groups. From your first time on rock to experienced climbers.</p>
+<div class="hero-actions">
+<a class="cta-button hero-primary" data-i18n="hero-cta" href="/en/activities#climbing">Explore a Climbing Day</a>
+<a class="hero-secondary" data-i18n="hero-cta-secondary" href="#contact">Have a question?</a>
+</div>
 </div>
 <div aria-label="Activity benefits" class="hero-features">
 <div class="hero-feature"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 43s14-13 14-24A14 14 0 0 0 10 19c0 11 14 24 14 24Z"/><circle cx="24" cy="19" r="4"/></svg><span data-i18n="hero-feature-locations">Selected locations</span></div>
@@ -637,7 +642,7 @@ if (new URLSearchParams(window.location.search).get('interest') === 'lead-course
 </div>
 </div>
 </footer>
-<script src="../script.js?v=20261210"></script>
+<script src="../script.js?v=20261211"></script>
 <script>
         // Handle contact form submission with custom success message
         document.addEventListener('DOMContentLoaded', function() {
@@ -737,5 +742,6 @@ if (new URLSearchParams(window.location.search).get('interest') === 'lead-course
 
 <script async src="https://www.instagram.com/embed.js"></script>
 <script src="/site-form-submit.js?v=20261020"></script>
+<script src="/site-polish.js?v=20261211" defer></script>
 </body>
 </html>

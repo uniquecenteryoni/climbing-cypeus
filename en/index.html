@@ -253,6 +253,7 @@
 <link rel="stylesheet" href="../promo-strips.css?v=20261003-1">
 <link rel="stylesheet" href="/contact-panel.css?v=20261208-1">
 <link rel="stylesheet" href="/site-polish.css?v=20261211">
+<link rel="stylesheet" href="/video-gallery.css?v=20261212">
 </head>
 <body class="landing-page homepage">
 <!-- Navigation -->
@@ -321,16 +322,49 @@
 </div>
 </div>
 </section>
-<!-- Video Section -->
-<section class="video-section">
-<div class="container">
-<div class="video-wrapper">
-<div class="video-container-full">
-<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="100%" id="videoIframe" src="https://www.youtube.com/embed/Eele4A2vs-g?enablejsapi=1&amp;mute=1&amp;playsinline=1" title="YouTube video player" width="100%"></iframe>
-</div>
-</div>
-</div>
-</section>
+<!-- Video Gallery -->
+    <section class="video-gallery-section" aria-labelledby="video-gallery-title">
+        <div class="container">
+            <h2 id="video-gallery-title" data-i18n="video-gallery-title">This is what a climbing day with us looks like</h2>
+            <p class="video-gallery-sub" data-i18n="video-gallery-sub">A short glimpse of the experience: the views, the rock and the people.</p>
+            <ul class="video-gallery">
+                <li>
+                    <figure class="video-card">
+                        <div class="video-card-frame">
+                            <button type="button" class="video-card-play" data-video-id="XR7kQKl1rVo" aria-label="Play video: A climbing day in Akamas">
+                                <img src="../pics/videos/akamas-climbing-day.webp" alt="" width="540" height="960" loading="lazy" decoding="async">
+                                <span class="video-card-icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <figcaption data-i18n="video-gallery-v1">A climbing day in Akamas</figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <figure class="video-card">
+                        <div class="video-card-frame">
+                            <button type="button" class="video-card-play" data-video-id="uBYijjmP-go" aria-label="Play video: Youth climbing">
+                                <img src="../pics/videos/youth-climbing.webp" alt="" width="540" height="960" loading="lazy" decoding="async">
+                                <span class="video-card-icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <figcaption data-i18n="video-gallery-v2">Youth climbing</figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <figure class="video-card">
+                        <div class="video-card-frame">
+                            <button type="button" class="video-card-play" data-video-id="aEFYmvKeDkM" aria-label="Play video: A sea-view route in Akamas">
+                                <img src="../pics/videos/akamas-frixos-5c.webp" alt="" width="540" height="960" loading="lazy" decoding="async">
+                                <span class="video-card-icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <figcaption data-i18n="video-gallery-v3">A sea-view route in Akamas</figcaption>
+                    </figure>
+                </li>
+            </ul>
+            <p class="video-gallery-more"><a href="https://www.youtube.com/@ClimbingCyprus" target="_blank" rel="noopener" data-i18n="video-gallery-more">More videos on our YouTube channel</a></p>
+        </div>
+    </section>
 <!-- Activities Section -->
 <section class="home-quizzes" id="activities">
 <div class="container">
@@ -666,6 +700,7 @@ if (new URLSearchParams(window.location.search).get('interest') === 'lead-course
 </div>
 </footer>
 <script src="../script.js?v=20261211"></script>
+    <script src="/video-gallery.js?v=20261212" defer></script>
 <script>
         // Handle contact form submission with custom success message
         document.addEventListener('DOMContentLoaded', function() {

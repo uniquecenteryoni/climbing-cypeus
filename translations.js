@@ -69,6 +69,12 @@ const translations = {
         
         // Activities
         "activities-title": "פעילויות טיפוס בקפריסין",
+        "video-gallery-title": "ככה נראה יום טיפוס איתנו",
+        "video-gallery-sub": "הצצה קצרה לחוויה: הנוף, הסלע והאנשים.",
+        "video-gallery-v1": "יום טיפוס בשמורת אקאמאס",
+        "video-gallery-v2": "טיפוס לילדים ונוער",
+        "video-gallery-v3": "מסלול עם נוף לים באקאמאס",
+        "video-gallery-more": "לעוד סרטונים בערוץ היוטיוב",
         "activities-hero-title": "טיפוס צוקים בקפריסין",
         "activities-hero-subtitle": "ימי טיפוס מודרכים באזור פאפוס ובקפריסין, וקורסי הובלה למטפסים מנוסים.",
         "activity-hiking-title": "יום הליכה בטבע",
@@ -697,6 +703,12 @@ const translations = {
         
         // Activities
         "activities-title": "Climbing Activities in Cyprus",
+        "video-gallery-title": "This is what a climbing day with us looks like",
+        "video-gallery-sub": "A short glimpse of the experience: the views, the rock and the people.",
+        "video-gallery-v1": "A climbing day in Akamas",
+        "video-gallery-v2": "Youth climbing",
+        "video-gallery-v3": "A sea-view route in Akamas",
+        "video-gallery-more": "More videos on our YouTube channel",
         "activities-hero-title": "Rock Climbing in Cyprus",
         "activities-hero-subtitle": "Guided climbs and lead courses near Paphos.",
         "activity-hiking-title": "Hiking Inspiration",
@@ -1536,6 +1548,12 @@ const translations = {
         
         // Activities
         "activities-title": "Скалолазание и Спуск",
+        "video-gallery-title": "Так выглядит день скалолазания с нами",
+        "video-gallery-sub": "Короткий взгляд на впечатления: виды, скалы и люди.",
+        "video-gallery-v1": "День скалолазания в Акамасе",
+        "video-gallery-v2": "Скалолазание для детей и подростков",
+        "video-gallery-v3": "Маршрут с видом на море в Акамасе",
+        "video-gallery-more": "Больше видео на нашем YouTube-канале",
         "activities-hero-title": "Скалолазание и Спуск на Кипре",
         "activities-hero-subtitle": "Вдохновляющий опыт и необыкновенное приключение",
         "activity-hiking-title": "День Похода на Природе",
@@ -2010,6 +2028,12 @@ const translations = {
         
         // Activities
         "activities-title": "Αναρρίχηση & Rappel",
+        "video-gallery-title": "Έτσι μοιάζει μια μέρα αναρρίχησης μαζί μας",
+        "video-gallery-sub": "Μια σύντομη ματιά στην εμπειρία: η θέα, ο βράχος και οι άνθρωποι.",
+        "video-gallery-v1": "Μια μέρα αναρρίχησης στον Ακάμα",
+        "video-gallery-v2": "Αναρρίχηση για παιδιά και εφήβους",
+        "video-gallery-v3": "Διαδρομή με θέα στη θάλασσα στον Ακάμα",
+        "video-gallery-more": "Περισσότερα βίντεο στο κανάλι μας στο YouTube",
         "activities-hero-title": "Αναρρίχηση και Rappel στην Κύπρο",
         "activities-hero-subtitle": "Μια ενδυναμωτική εμπειρία και εξαιρετική περιπέτεια",
         "activity-hiking-title": "Ημερήσια Πεζοπορία στη Φύση",

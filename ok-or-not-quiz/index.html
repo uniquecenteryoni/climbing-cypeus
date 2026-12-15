@@ -104,6 +104,7 @@ h1{color:var(--g);font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:10px 0
 .review-answer{display:inline-block;margin:6px 0 2px;padding:2px 12px;border-radius:999px;font-size:.85rem;font-weight:800;color:#fff;background:var(--not)}
 .review-answer.is-ok{background:var(--ok)}
 .review-item p{margin:6px 0 0}
+.photo-credit{margin:40px 0 0;text-align:center;font-size:.75rem;color:var(--muted);direction:ltr}.photo-credit a{color:inherit}
 .all-right{margin-top:14px;font-weight:700;color:var(--ok)}
 @media(max-width:480px){.review-item{grid-template-columns:1fr}.review-item img{width:100%;height:150px}}
 </style>
@@ -181,6 +182,7 @@ h1{color:var(--g);font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:10px 0
     </div>
   </div>
 </section>
+<p class="photo-credit">Harness photo (question 5): <a href="https://commons.wikimedia.org/wiki/File:Klettern_petzl_sitzgurt.jpg" rel="noopener" target="_blank">Thomas Gehrlein</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license" target="_blank">CC BY-SA 3.0</a>, cropped.</p>
 </main>
 
 <script src="/lead-tracking.js?v=20261007"></script>
@@ -209,7 +211,7 @@ const DATA = [
       en:'Under a roof, the leader clips a long sling quickdraw to the bolt so the rope does not rub over the lip and create heavy drag higher up.'},
    x:{he:'תקין. הארכה מפחיתה חיכוך ומרחיקה את החבל משפת הסלע. היא עלולה להגדיל את מרחק הנפילה באופן משמעותי, ולכן מתכננים אותה מראש ובודקים שאין מתחת מדף או קרקע קרובים.',
       en:'OK. Extending reduces drag and keeps the rope off the edge of the rock. It can noticeably increase the fall distance, so plan it in advance and make sure there is no ledge or ground close below.'}},
-  {img:'/pics/Galerry/couples-climbing-cyprus.webp', topic:{he:'חיבור לרתמה',en:'Harness'}, ok:false,
+  {img:'/pics/ok-or-not-quiz-harness.webp', whole:true, topic:{he:'חיבור לרתמה',en:'Harness'}, ok:false,
    q:{he:'המטפס העביר את החבל רק דרך לולאת האבטחה של הרתמה, ולא דרך שתי נקודות הקשירה.',
       en:'The climber threaded the rope only through the harness belay loop, not through both tie-in points.'},
    quote:{he:'זה החלק הכי חזק ברתמה.',en:'It’s the strongest part of the harness.'},

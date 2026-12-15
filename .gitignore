@@ -1,3 +1,6 @@
 # GitHub rejects regular files larger than 100 MB.
 /social/video-branding/climbing-cyprus-outro-transparent-v1.mov
 /social/video-branding/*.mov
+
+# Newsletter recipient lists contain personal data: never commit them.
+/social/*/recipients/

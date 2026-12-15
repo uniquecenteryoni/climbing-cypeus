@@ -507,7 +507,7 @@
     <link rel="alternate" hreflang="he" href="https://climbing-cyprus.com/safety-quiz">
     <link rel="alternate" hreflang="en" href="https://climbing-cyprus.com/en/safety-quiz">
     <link rel="alternate" hreflang="x-default" href="https://climbing-cyprus.com/en/safety-quiz">
-<link rel="stylesheet" href="/quiz-presentation.css?v=20261215">
+<link rel="stylesheet" href="/quiz-presentation.css?v=20261215b">
 <link rel="stylesheet" href="/site-polish.css?v=20261211">
 </head>
 <body class="safety-quiz-page">
@@ -684,8 +684,8 @@
         document.getElementById('quiz-intro').textContent = ui.intro;
         document.getElementById('quiz-back-link').textContent = ui.back;
         document.querySelectorAll('[data-lang-link]').forEach(link => {
-            if (link.dataset.lang === lang) link.setAttribute('aria-current', 'page');
-            link.href = link.dataset.lang === 'en' ? '/en/safety-quiz' : '/safety-quiz';
+            if (link.dataset.langLink === lang) link.setAttribute('aria-current', 'page');
+            link.href = link.dataset.langLink === 'en' ? '/en/safety-quiz' : '/safety-quiz';
         });
 
         function renderLeadCapture() {

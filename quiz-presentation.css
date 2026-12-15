@@ -19,3 +19,13 @@ html[lang="en"] .quiz-cover-thumb .qt-line, html[lang="en"] .quiz-cover-thumb .q
 .quiz-cover-thumb .qt-check { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#f5b51b; color:#111; font-size:.85rem; font-weight:900; }
 /* No going back in quizzes: answer once and move on (owner decision 2026-12-15). */
 .question-back, .quiz-question-back { display:none !important; }
+/* Compact quiz header: one row, small logo, only the other language as a small link,
+   "all quizzes" in the same row, so the quiz starts higher (owner request 2026-12-15). */
+.quiz-topbar, main > header:not(.quiz-hero) { display:flex; flex-wrap:nowrap; align-items:center; justify-content:flex-start; gap:.5rem; margin-bottom:1rem; }
+.quiz-topbar .quiz-brand img, main > header:not(.quiz-hero) .brand img { width:84px; height:48px; }
+.quiz-topbar .quiz-back-link, main > header:not(.quiz-hero) .quiz-home-link { order:2; padding:.4rem .8rem; font-size:.88rem; flex-basis:auto; white-space:nowrap; }
+.quiz-topbar #quiz-back-link, main > header:not(.quiz-hero) .quiz-home-link { margin-inline-start:auto; }
+.quiz-topbar .quiz-language, main > header:not(.quiz-hero) .switch { order:3; }
+.quiz-topbar .quiz-language a, main > header:not(.quiz-hero) .switch .lang { padding:.2rem .5rem; font-size:.72rem; font-weight:700; background:transparent; color:var(--quiz-green-light, #2c5f2d); border:1px solid #dfe7dc; border-radius:999px; }
+.quiz-topbar .quiz-language a[aria-current="page"], main > header:not(.quiz-hero) .switch .lang[aria-pressed="true"] { display:none; }
+@media(max-width:600px) { .quiz-topbar, main > header:not(.quiz-hero) { justify-content:flex-start; } .quiz-topbar #quiz-back-link { display:none; } .quiz-topbar .quiz-back-link[href$="#quizzes"] { margin-inline-start:auto; } .quiz-cover { margin-bottom:1.25rem; } }

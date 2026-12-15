@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תקין או לא תקין? | Climbing Cyprus</title>
+<meta name="description" content="10 מצבים גבוליים מהשטח, חלקם בתמונות אמיתיות: ראנרים, גריגרי, חבל, הורדה וסלע. מחליטים בכל מצב אם הוא תקין או לא.">
+<link rel="canonical" href="https://climbing-cyprus.com/ok-or-not-quiz/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="תקין או לא תקין? 10 מצבים גבוליים בטיפוס">
+<meta property="og:description" content="בוחן קצר של Climbing Cyprus: מצבים שנראים בסדר, ומצבים שנראים מסוכנים. מה מהם באמת תקין?">
+<meta property="og:image" content="https://climbing-cyprus.com/pics/ok-or-not-quiz-square-he.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:url" content="https://climbing-cyprus.com/ok-or-not-quiz/">
+<link rel="icon" href="/favicon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--g:#173d2a;--g2:#2c5f2d;--lime:#b5d87a;--amber:#f5b51b;--ink:#1e2e25;--muted:#617067;--paper:#f3f5ef;--ok:#2f7a45;--not:#c0472f}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Rubik',Arial,sans-serif;line-height:1.55}
+main{width:min(760px,calc(100% - 28px));margin:auto;padding:22px 0 56px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.brand img{width:140px;height:80px;object-fit:contain;display:block}
+.switch{display:flex;gap:6px;direction:ltr}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c57c32;outline-offset:3px}
+.lang{border:1px solid #dfe7dc;border-radius:999px;padding:.35rem .7rem;background:#fff;color:var(--g2);font-size:.85rem;font-weight:800}
+.lang[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.quiz-home-link{color:var(--g2);text-decoration:none;font-weight:700}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+h1{color:var(--g);font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:10px 0 12px}
+.eyebrow{letter-spacing:2px;color:#687c65;font-size:13px;font-weight:800;text-transform:uppercase}
+.muted{color:var(--muted)}
+.card{background:#fff;border:1px solid #e0e6dc;border-radius:22px;padding:26px;box-shadow:0 18px 45px rgba(23,61,42,.1);margin-top:22px}
+.primary{background:var(--g);color:#fff;border:0;border-radius:999px;padding:14px 30px;min-height:52px;font-weight:800;font-size:1.05rem;transition:transform .12s,background .12s}
+.primary:hover{background:var(--g2);transform:translateY(-1px)}
+.primary:disabled{opacity:.45;cursor:default;transform:none}
+.secondary{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--g);border:1px solid #c8d2c4;border-radius:999px;padding:12px 22px;min-height:48px;text-decoration:none;font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+
+/* Intro */
+#intro,#result{text-align:center}
+.intro-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.intro-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid #e0e6dc;font-weight:700;font-size:.92rem;color:var(--g)}
+.intro-chip b{color:#b07c00}
+.lead-form{margin-top:18px;text-align:start;display:grid;gap:10px}
+.lead-form label{display:grid;gap:5px;font-weight:700}
+.lead-form input{width:100%;padding:12px;border:1px solid #c8d2c4;border-radius:12px;font:inherit;background:#fbfcf9}
+.status{min-height:1.4em;color:var(--not);font-weight:700;margin:10px 0 0}
+
+/* Quiz */
+.q-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.q-count{font-weight:900;color:var(--g);font-size:1.05rem;white-space:nowrap;direction:ltr}
+.q-dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;flex:1}
+.q-dots span{height:8px;border-radius:99px;background:#dfe6da;transition:background .3s}
+.q-dots span.done{background:var(--lime)}
+.q-dots span.now{background:var(--amber)}
+.q-card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 22px 50px rgba(23,61,42,.14);border:1px solid #e0e6dc}
+.q-card.enter{animation:qIn .38s cubic-bezier(.2,.8,.2,1)}
+.q-card.leave{animation:qOut .26s ease forwards}
+@keyframes qIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes qOut{to{opacity:0;transform:translateY(-12px) scale(.98)}}
+.q-media{position:relative;height:clamp(220px,46vw,360px);background:#1b2a21;overflow:hidden}
+.q-media .bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.55);transform:scale(1.1)}
+.q-media img{position:relative;display:block;width:100%;height:100%;object-fit:cover}
+.q-media.inspect{height:clamp(300px,70vw,460px)}
+.q-media.inspect img,.q-media.whole img{object-fit:contain}
+.q-media.whole{height:clamp(300px,70vw,440px)}
+.q-tags{position:absolute;z-index:2;inset-inline-start:16px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
+.q-topic{display:inline-block;background:var(--amber);color:#111;font-weight:900;padding:6px 14px;border-radius:999px;font-size:.92rem;transform:rotate(-1.5deg)}
+.q-look{display:inline-flex;align-items:center;gap:6px;background:rgba(10,20,14,.8);color:#fff;font-weight:700;padding:6px 12px;border-radius:999px;font-size:.88rem;border-bottom:2px solid var(--amber)}
+.q-body{padding:22px 24px 24px}
+.q-text{font-size:clamp(1.15rem,3.3vw,1.4rem);line-height:1.55;font-weight:600;color:var(--g);margin:0}
+.q-quote{display:block;margin-top:12px;padding-inline-start:12px;border-inline-start:4px solid var(--amber);color:#4d5f55;font-style:italic;font-weight:500;font-size:.92em}
+.q-ask{margin:18px 0 0;color:var(--muted);font-weight:700;font-size:.95rem}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tf button{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px;border-radius:18px;border:2px solid transparent;font-weight:900;font-size:1.2rem;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .1s,box-shadow .1s,filter .15s}
+.tf .ok{background:var(--ok)}
+.tf .not{background:var(--not)}
+.tf button:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.tf button:active,.tf button.picked{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tf button.picked{outline:4px solid var(--amber);outline-offset:3px}
+.tf button:disabled{cursor:default}
+.tf .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);font-size:1.15rem}
+@media(max-width:480px){.tf button{min-height:68px;font-size:1.05rem}.q-body{padding:18px 16px 20px}}
+
+/* Result */
+.quiz-final-photo{width:180px;height:180px;border:7px solid var(--lime);border-radius:50%;object-fit:cover;box-shadow:0 12px 28px rgba(23,61,42,.16)}
+.final-interest{margin:18px auto 0;max-width:520px;padding:18px;border:1px solid #dfe7dc;border-radius:16px;text-align:start}
+.final-interest h3{margin:0 0 10px;color:var(--g)}
+.final-interest label{display:flex;gap:8px;align-items:flex-start;margin-top:10px}
+.final-interest input{margin-top:4px;accent-color:var(--g)}
+.final-interest .primary{margin-top:16px;width:100%}
+.quiz-final-logo{display:block;width:150px;max-width:55%;height:auto;margin:6px auto 10px}
+.score{display:flex;direction:ltr;justify-content:center;align-items:baseline;gap:8px;font-weight:900;color:var(--g2);font-size:64px;line-height:1.1}
+.score small{font-size:.5em;color:var(--muted)}
+.error-check{background:var(--g);color:#fff;border-color:var(--g)}
+.review{display:grid;gap:12px;margin-top:18px;text-align:start}
+.review-item{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:14px;border-radius:14px;border:1px solid #ecd2c8;background:#fff6f2}
+.review-item img{width:84px;height:84px;border-radius:10px;object-fit:cover}
+.review-item strong{display:block;color:var(--g)}
+.review-answer{display:inline-block;margin:6px 0 2px;padding:2px 12px;border-radius:999px;font-size:.85rem;font-weight:800;color:#fff;background:var(--not)}
+.review-answer.is-ok{background:var(--ok)}
+.review-item p{margin:6px 0 0}
+.all-right{margin-top:14px;font-weight:700;color:var(--ok)}
+@media(max-width:480px){.review-item{grid-template-columns:1fr}.review-item img{width:100%;height:150px}}
+</style>
+<link rel="stylesheet" href="/quiz-presentation.css?v=20261215">
+<link rel="stylesheet" href="/site-polish.css?v=20261211">
+</head>
+<body>
+<main>
+<header>
+  <a class="brand" href="/" aria-label="Climbing Cyprus"><img src="/pics/climbing-cyprus-logo.webp" alt="Climbing Cyprus" width="140" height="80"></a>
+  <div class="switch"><button class="lang" data-lang="he" aria-pressed="true">עברית</button><button class="lang" data-lang="en" aria-pressed="false">English</button></div>
+  <a class="quiz-home-link" href="/#quizzes" id="all-quizzes">לכל הבחנים</a>
+</header>
+
+<section id="intro">
+  <div class="quiz-cover quiz-cover-thumb" id="quiz-cover" role="img" aria-label="תקין או לא תקין? 10 מצבים גבוליים">
+    <img src="/pics/Galerry/climb22.webp" alt="" style="object-position:center 55%">
+    <span class="quiz-thumb-text" aria-hidden="true"><span class="qt-line" id="qc-line">תקין</span><span class="qt-hl" id="qc-hl">או לא?</span><span class="qt-tag"><span class="qt-check">✓</span><span id="qc-tag">10 מצבים גבוליים</span></span></span>
+  </div>
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="title"></h1>
+  <p class="muted" id="subtitle"></p>
+  <div class="intro-chips" id="chips"></div>
+  <div class="card">
+    <div class="lead-form">
+      <label><span id="name-label"></span><input id="start-name" name="name" autocomplete="name" required></label>
+      <label><span id="email-label"></span><input id="start-email" name="email" type="email" autocomplete="email" required></label>
+      <label><span id="phone-label"></span><input id="start-phone" name="phone" type="tel" autocomplete="tel"></label>
+    </div>
+    <p class="status" id="start-error" role="status"></p>
+    <div class="actions"><button class="primary" id="start" type="button"></button></div>
+    <p class="muted" id="introhint"></p>
+  </div>
+</section>
+
+<section id="quiz" hidden>
+  <div class="q-top">
+    <span class="q-count" id="count"></span>
+    <div class="q-dots" id="dots" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"></div>
+  </div>
+  <article class="q-card" id="qcard">
+    <div class="q-media" id="media"><div class="bg" id="media-bg"></div><img id="media-img" alt=""></div>
+    <div class="q-body">
+      <h2 class="q-text" id="question" tabindex="-1"></h2>
+      <p class="q-ask" id="ask"></p>
+      <div class="tf" id="choices" role="group">
+        <button type="button" class="ok" data-v="true"><span class="ic" aria-hidden="true">✓</span><span id="ok-label"></span></button>
+        <button type="button" class="not" data-v="false"><span class="ic" aria-hidden="true">✕</span><span id="not-label"></span></button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="result" hidden>
+  <div class="eyebrow" id="resultlabel"></div>
+  <h1 id="resulttitle" tabindex="-1"></h1>
+  <div class="card">
+    <img class="quiz-final-photo" id="final-photo" src="/pics/safety-quiz-yonatan.webp" alt="">
+    <form class="final-interest" id="final-interest">
+      <h3 id="interest-title"></h3>
+      <label><input type="radio" name="final-interest" value="yes" required><span id="interest-yes"></span></label>
+      <label><input type="radio" name="final-interest" value="no"><span id="interest-no"></span></label>
+      <button class="primary" type="submit" id="interest-submit"></button>
+      <p class="status" id="interest-status" role="status"></p>
+    </form>
+    <div id="score-block" hidden>
+      <img class="quiz-final-logo" src="/pics/climbing-cyprus-logo.webp" alt="Climbing Cyprus">
+      <div class="score" id="score"></div>
+      <p id="resulttext"></p>
+      <div class="actions">
+        <button class="secondary error-check" id="review-toggle" type="button"></button>
+        <a class="secondary" id="home-link" href="/"></a>
+      </div>
+      <div class="review" id="review" hidden></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="/lead-tracking.js?v=20261007"></script>
+<script src="/quiz-lead-config.js?v=20261215"></script>
+<script>
+const QUIZ_NAME = 'OK or not OK quiz';
+const DATA = [
+  {img:'/pics/ok-or-not-quiz-quickdraw.webp', inspect:true, topic:{he:'ראנר על הבולט',en:'Quickdraw on a bolt'}, ok:false,
+   q:{he:'הגעתם לבולט, והראנר הזה כבר תלוי עליו בדיוק כמו בתמונה. מקליפים את החבל לקרבינר התחתון וממשיכים לטפס.',
+      en:'You reach a bolt where this quickdraw is already hanging, exactly as in the photo. You clip the rope into the bottom carabiner and climb on.'},
+   x:{he:'לא תקין. הראנר תלוי הפוך: הקרבינר הכתום, עם השער המכופף שמוחזק בגומייה, מיועד לחבל, והוא נמצא על הבולט. הקרבינר הכסוף הישר, שמקומו על הבולט ושעלול להיות שחוק מהפלטות, נשאר לחבל. קרבינר שחוק מהבולט עלול לפגוע בחבל, וקרבינר שמקובע בגומייה על הבולט עלול להיתפס בזווית לא טובה. הופכים את הראנר או שמים ראנר משלכם.',
+      en:'Not OK. The quickdraw is upside down. The orange bent-gate carabiner, held in place by the keeper, is the rope-end carabiner, yet it is clipped to the bolt. The straight silver carabiner belongs on the bolt and may already have sharp wear from hangers, but it is left for the rope. A carabiner worn by bolts can damage the rope, and a keeper-held carabiner on a bolt can sit at a bad angle. Turn the quickdraw round, or clip your own.'}},
+    {img:'/pics/Galerry/383216761_10231061055651179_7408318115947374904_n.webp', whole:true, topic:{he:'גריגרי',en:'GRIGRI'}, ok:true,
+   q:{he:'המוביל מושך חבל כדי להקליף. כדי לתת לו חבל מהר, המאבטח לוחץ לרגע באגודל של היד שאינה בולמת על לשונית הנעילה של הגריגרי, ויד הבלימה נשארת על החבל מתחת למכשיר. ברגע שהחבל עבר, הוא מרפה מהלשונית.',
+      en:'The leader pulls up rope to clip. To pay it out quickly, the belayer briefly presses the GRIGRI cam with the thumb of the non-braking hand, while the brake hand stays on the rope below the device. As soon as the rope has run through, they release the cam.'},
+   x:{he:'תקין. זו בדיוק הטכניקה ש־Petzl מלמדת למתן חבל מהר: לחיצה קצרה על לשונית הנעילה ושחרור מיד, ויד הבלימה לא עוזבת את צד הבלימה של החבל. מה שלא תקין הוא להחזיק את הלשונית לחוצה לאורך זמן, כי אז המכשיר עלול לא לנעול בנפילה.',
+      en:'OK. This is exactly the technique Petzl teaches for paying out rope quickly: a brief press on the cam, released at once, with the brake hand never leaving the brake strand. Holding the cam down for longer is not OK, because the device may then fail to lock in a fall.'}},
+  {img:'/pics/optimized/guide_original.webp', topic:{he:'קצה החבל',en:'Rope end'}, ok:false,
+   q:{he:'המסלול רשום במדריך כ־32 מטר והחבל באורך 70 מטר, ולכן לא קשרו קשר בקצה החבל.',
+      en:'The guidebook lists the route as 32 m and the rope is 70 m, so nobody tied a knot in the end of the rope.'},
+   quote:{he:'יש מספיק חבל, עם מרווח.',en:'There’s plenty of rope to spare.'},
+   x:{he:'לא תקין. קשר בקצה החבל קושרים תמיד, מתוך הרגל, בלי לחשב אם "יש מספיק". אורכים במדריכים לא מדויקים, חבלים מתקצרים אחרי חיתוך קצוות, ומספיק יום אחד שבו טועים במסלול או בחבל. הקשר בקצה מונע מהחבל לברוח מהמכשיר בזמן הורדה.',
+      en:'Not OK. The end knot is tied every time, out of habit, without working out whether there is "enough". Guidebook lengths are not exact, ropes get shorter when their ends are trimmed, and it only takes one mix-up of routes or ropes. The end knot stops the rope from running out of the device during lowering.'}},
+  {img:'/pics/Galerry/climbing3.webp', topic:{he:'הארכה מתחת לגג',en:'Extending under a roof'}, ok:true,
+   q:{he:'מתחת לגג, המוביל מאריך את נקודת ההגנה עם ראנר ארוך (רצועה), כדי שהחבל לא יתחכך בשפת הגג וייצור חיכוך כבד בהמשך.',
+      en:'Under a roof, the leader clips a long sling quickdraw to the bolt so the rope does not rub over the lip and create heavy drag higher up.'},
+   x:{he:'תקין. הארכה מפחיתה חיכוך ומרחיקה את החבל משפת הסלע. היא עלולה להגדיל את מרחק הנפילה באופן משמעותי, ולכן מתכננים אותה מראש ובודקים שאין מתחת מדף או קרקע קרובים.',
+      en:'OK. Extending reduces drag and keeps the rope off the edge of the rock. It can noticeably increase the fall distance, so plan it in advance and make sure there is no ledge or ground close below.'}},
+  {img:'/pics/Galerry/couples-climbing-cyprus.webp', topic:{he:'חיבור לרתמה',en:'Harness'}, ok:false,
+   q:{he:'המטפס העביר את החבל רק דרך לולאת האבטחה של הרתמה, ולא דרך שתי נקודות הקשירה.',
+      en:'The climber threaded the rope only through the harness belay loop, not through both tie-in points.'},
+   quote:{he:'זה החלק הכי חזק ברתמה.',en:'It’s the strongest part of the harness.'},
+   x:{he:'לא תקין. יצרני הרתמות (למשל Petzl) מורים לקשור את החבל דרך שתי נקודות הקשירה, באותו מסלול שעוברת בו לולאת האבטחה. לולאת האבטחה נועדה למכשיר האבטחה, ונפילות חוזרות כשהחבל קשור אליה שוחקות אותה לפני הזמן. תמיד לפי הוראות הרתמה שלכם.',
+      en:'Not OK. Harness manufacturers (Petzl, for example) instruct you to tie in through both tie-in points, following the same path as the belay loop. The belay loop is meant for the belay device, and repeated falls with the rope tied to it wear it out prematurely. Always follow your harness instructions.'}},
+  {img:'/pics/climberguide/Episkopi1.webp', topic:{he:'אורך החבל',en:'Rope length'}, ok:true,
+   labels:{ok:{he:'לא בהכרח',en:'Not necessarily'},not:{he:'זו טעות',en:'It’s a mistake'}},
+   ask:{he:'זו בהכרח טעות?',en:'Is this necessarily a mistake?'},
+   q:{he:'אתם יוצאים להוביל מסלול של 30 מטר, והחבל שלכם באורך 50 מטר.',
+      en:'You set off to lead a 30 m route, and your rope is 50 m long.'},
+   x:{he:'לא בהכרח טעות. כדי להוריד מטפס מראש מסלול של 30 מטר בהורדה אחת צריך חבל של 60 מטר לפחות, ועוד מרווח. אבל לא מכל מסלול יורדים בהורדה אחת מהראש: יש מסלולים בכמה קטעים עם תחנת ביניים, מסלולים עם תחנת הורדה באמצע, ומצוקים שיורדים מהם ברגל. מה שקובע הוא לדעת לפני שיוצאים איך יורדים, לבדוק בטופו, ולקשור קשר בקצה החבל בכל מקרה.',
+      en:'Not necessarily. To lower a climber from the top of a 30 m route in one go you need at least a 60 m rope, plus a margin. But not every route is descended by one lower from the top: some routes have several pitches with an intermediate anchor, some have a lower-off partway up, and some crags have a walk-off. What matters is knowing how you will get down before you leave the ground, checking the topo, and tying an end knot either way.'}},
+  {img:'/pics/safety-quiz-q2.webp', inspect:true, topic:{he:'ראנר מעל בליטה',en:'Quickdraw over a bulge'}, ok:false,
+   q:{he:'הבולט נמצא ממש מעל בליטה בסלע. הראנר תלוי כמו בתמונה. מקליפים את החבל וממשיכים לטפס.',
+      en:'The bolt is right above a bulge in the rock. The quickdraw hangs as in the photo. You clip the rope and keep climbing.'},
+   x:{he:'לא תקין. הקרבינר התחתון נשען על שפת הסלע. בנפילה הוא עלול להיטען לרוחב על השפה, או שהסלע ילחץ על השער ויפתח אותו. מאריכים עם ראנר ארוך או רצועה, כך שהקרבינר יתלה חופשי מתחת לשפה.',
+      en:'Not OK. The lower carabiner is resting on the edge of the rock. In a fall it can be loaded across the edge, or the rock can press the gate open. Extend with a longer quickdraw or a sling so the carabiner hangs freely below the edge.'}},
+  {img:'/pics/rent.webp', topic:{he:'בדיקת חבל',en:'Rope check'}, ok:true,
+   q:{he:'המעטפת של החבל שעירה מעט ובאופן אחיד, ודהויה. החבל בגיל שהיצרן מאשר, ההיסטוריה שלו ידועה, לא רואים ליבה, אין חתכים, ולאורך כל החבל אין נקודות רכות, קשות או עבות.',
+      en:'The rope sheath is lightly and evenly fuzzy, and faded. The rope is within the manufacturer’s service life and its history is known. No core is visible, there are no cuts, and along the whole rope there are no soft, stiff or thick spots.'},
+   x:{he:'תקין, וממשיכים לעקוב. שעירות קלה ואחידה היא שחיקה רגילה של חבל בשימוש. שעירות חזקה או מקומית מחייבת בדיקה מקרוב, ואם יש ספק, פוסלים. פוסלים חבל כשרואים ליבה, חתך או נזק למעטפת, נקודה רכה, קשה או עבה, אחרי מגע בכימיקלים, או לפי הוראות היצרן.',
+      en:'OK, and keep monitoring it. Light, even fuzz is normal wear on a used rope. Heavy or localised fuzz needs a closer look, and when in doubt, retire the rope. Retire a rope when the core shows, the sheath is cut or damaged, there is a soft, stiff or thick spot, after chemical contact, or per the manufacturer’s instructions.'}},
+  {img:'/pics/climberguide/north3.webp', topic:{he:'ניקוי מסלול תלול',en:'Cleaning a steep route'}, ok:true,
+   q:{he:'המטפס מנקה מסלול תלול בזמן ההורדה. כדי להישאר קרוב לסלע, הוא מחבר ראנר מלולאת האבטחה שלו לגדיל החבל שעובר דרך הראנרים.',
+      en:'The climber is cleaning a steep route while being lowered. To stay close to the rock, they clip a quickdraw from their belay loop to the strand of rope that runs through the quickdraws.'},
+   x:{he:'תקין. זו שיטה מקובלת לניקוי מסלולים תלולים: הראנר מחליק על החבל ומשאיר את המטפס קרוב לקו הראנרים, כך שאפשר להגיע אליהם ולהוציא אותם. מחברים אותו רק לגדיל שעובר בראנרים (הגדיל של המאבטח), ומתכננים את הראנרים האחרונים: כשמוציאים אותם המטפס עלול להתנדנד החוצה, אז בודקים שאין מכשול או קרקע בדרך.',
+      en:'OK. It is a common way to clean steep routes: the quickdraw slides along the rope and keeps the climber close to the line of quickdraws so they can reach and remove them. Clip it only to the strand that runs through the quickdraws (the belayer’s strand), and plan the last ones: when they come out the climber may swing away from the wall, so check there is no obstacle or ground in the way.'}},
+  {img:'/pics/climberguide/gerakopetra1.webp', topic:{he:'סלע אחרי גשם',en:'Rock after rain'}, ok:false,
+   q:{he:'יום אחרי גשם, הסלע ב־Gerakopetra (אבן חול, אקאמאס) נראה יבש לגמרי מבחוץ. הקבוצה מחליטה לטפס.',
+      en:'The day after rain, the rock at Gerakopetra (sandstone, Akamas) looks completely dry on the surface. The group decides to climb.'},
+   x:{he:'לא תקין. אבן חול סופגת מים ונחלשת מבפנים, גם כשפני הסלע כבר נראים יבשים. אחיזה שנשברה לא תחזור לעולם. הכלל שלנו: לא מטפסים על אבן חול בגשם, וגם לא ביום שאחריו, ויותר אם החול בבסיס המצוק עדיין לח. בינתיים בוחרים אזור גיר.',
+      en:'Not OK. Sandstone absorbs water and weakens from the inside, even when the surface already looks dry. A hold that breaks never comes back. Our rule: no climbing on sandstone in the rain, or on the day after, and longer if the sand at the base of the crag is still damp. Pick a limestone crag instead.'}}
+];
+const UI = {
+  he:{eyebrow:'אתגר שיקול דעת · 10 מצבים',title:'תקין או לא תקין?',subtitle:'מצבים גבוליים מהשטח, חלקם בתמונות אמיתיות. חלקם נראים מסוכנים ובסדר גמור, וחלקם נראים תמימים ולא.',
+      chips:['<b>10</b> מצבים','<b>2</b> דקות','📷 תמונות מהשטח'],introhint:'עונים ועוברים הלאה. את הציון ואת ההסברים לטעויות תקבלו בסוף.',
+      name:'שם מלא',email:'אימייל',phone:'טלפון (לא חובה)',required:'נא למלא שם ואימייל כדי להתחיל.',start:'מתחילים',
+      ask:'מה דעתכם?',ok:'תקין',not:'לא תקין',look:'🔍 הסתכלו טוב בתמונה',progress:'התקדמות הבוחן',
+      resultlabel:'הבוחן הושלם',resulttitle:'רגע לפני הציון',done:'כל הכבוד!',
+      interest:'האם תרצו לקבל פרטים על הדרכה?',yes:'כן, אשמח לפרטים',no:'לא כרגע',submit:'שלחו וקבלו את הציון',sending:'שולח…',fail:'לא הצלחנו לשלוח כרגע. נסו שוב.',
+      great:'עין חדה. אתם מזהים מה באמת מסוכן ומה רק נראה מסוכן.',mid:'בסיס טוב. עברו על הטעויות, יש פה כמה מלכודות שכדאי להכיר.',low:'שווה לעבור על הטעויות. המצבים האלה קורים בשטח כל הזמן.',
+      review:'בדוק טעויות',hide:'הסתרת הטעויות',allright:'אין טעויות. מושלם!',home:'דף הבית',answer:'התשובה הנכונה',allquizzes:'לכל הבחנים',
+      cover:['תקין','או לא?','10 מצבים גבוליים'],instructor:'יונתן, המדריך'},
+  en:{eyebrow:'Judgement challenge · 10 situations',title:'OK or not OK?',subtitle:'Borderline situations from the crag, some in real photos. Some look risky and are fine; some look harmless and are not.',
+      chips:['<b>10</b> situations','<b>2</b> minutes','📷 Real crag photos'],introhint:'Answer and move on. You get your score and explanations for your mistakes at the end.',
+      name:'Full name',email:'Email',phone:'Phone (optional)',required:'Please enter your name and email to start.',start:'Start',
+      ask:'What do you say?',ok:'OK',not:'Not OK',look:'🔍 Look closely at the photo',progress:'Quiz progress',
+      resultlabel:'Quiz complete',resulttitle:'One step before your score',done:'Well done!',
+      interest:'Would you like details about instruction?',yes:'Yes, send me details',no:'Not right now',submit:'Submit and show my score',sending:'Sending…',fail:'We could not send this right now. Please try again.',
+      great:'Sharp eye. You can tell what is really dangerous from what only looks dangerous.',mid:'A good base. Check your mistakes: there are a few traps worth knowing.',low:'Worth going through your mistakes. These situations happen at the crag all the time.',
+      review:'Check mistakes',hide:'Hide mistakes',allright:'No mistakes. Perfect!',home:'Home',answer:'Correct answer',allquizzes:'All quizzes',
+      cover:['OK','or not?','10 borderline situations'],instructor:'Yonatan, the instructor'}
+};
+
+let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'he';
+let step = 0, answers = [], view = 'intro', submitted = false, locked = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const score = () => DATA.reduce((s, q, i) => s + Number(answers[i] === q.ok), 0);
+const label = (q, key) => (q.labels && q.labels[key][lang]) || UI[lang][key];
+
+// Preload all question photos so each screen appears instantly.
+DATA.forEach(q => { const i = new Image(); i.src = q.img; });
+
+function show(v) { view = v; ['intro','quiz','result'].forEach(id => $(id).hidden = id !== v); window.scrollTo(0, 0); }
+
+function applyLanguage() {
+  const t = UI[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+  document.title = t.title + ' | Climbing Cyprus';
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.querySelector('.brand').href = lang === 'he' ? '/' : '/en/';
+  $('all-quizzes').textContent = t.allquizzes;
+  $('all-quizzes').href = lang === 'he' ? '/#quizzes' : '/en/#quizzes';
+  [$('qc-line').textContent, $('qc-hl').textContent, $('qc-tag').textContent] = t.cover;
+  $('quiz-cover').setAttribute('aria-label', t.title + ' ' + t.cover[2]);
+  for (const id of ['eyebrow','title','subtitle','introhint','start','resultlabel']) $(id).textContent = t[id];
+  $('chips').innerHTML = t.chips.map(c => `<span class="intro-chip">${c}</span>`).join('');
+  $('name-label').textContent = t.name; $('email-label').textContent = t.email; $('phone-label').textContent = t.phone;
+  $('dots').setAttribute('aria-label', t.progress);
+  $('interest-title').textContent = t.interest; $('interest-yes').textContent = t.yes; $('interest-no').textContent = t.no; $('interest-submit').textContent = t.submit;
+  $('final-photo').alt = t.instructor;
+  $('home-link').textContent = t.home; $('home-link').href = lang === 'he' ? '/' : '/en/';
+  if (view === 'quiz') renderQuestion(false);
+  if (view === 'result') renderResult();
+}
+
+function renderQuestion(animate = true) {
+  const q = DATA[step], t = UI[lang];
+  $('count').textContent = `${step + 1} / 10`;
+  $('dots').innerHTML = DATA.map((_, i) => `<span class="${i < step ? 'done' : i === step ? 'now' : ''}"></span>`).join('');
+  $('dots').setAttribute('aria-valuenow', step);
+  $('media').className = 'q-media' + (q.inspect ? ' inspect' : '') + (q.whole ? ' whole' : '');
+  $('media-bg').style.backgroundImage = `url('${q.img}')`;
+  $('media-img').src = q.img;
+  $('media-img').alt = q.inspect ? t.look : '';
+  $('question').innerHTML = esc(q.q[lang]) + (q.quote ? `<span class="q-quote">${lang === 'he' ? '"' + esc(q.quote[lang]) + '"' : '“' + esc(q.quote[lang]) + '”'}</span>` : '');
+  $('ask').textContent = q.ask ? q.ask[lang] : t.ask;
+  $('ok-label').textContent = label(q, 'ok');
+  $('not-label').textContent = label(q, 'not');
+  $('choices').querySelectorAll('button').forEach(b => { b.classList.remove('picked'); b.disabled = false; });
+  locked = false;
+  if (animate) { const c = $('qcard'); c.classList.remove('enter', 'leave'); void c.offsetWidth; c.classList.add('enter'); }
+}
+
+// Answer once and move on. No going back, no feedback until the end.
+$('choices').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || locked) return;
+  locked = true;
+  answers[step] = b.dataset.v === 'true';
+  b.classList.add('picked');
+  $('choices').querySelectorAll('button').forEach(x => x.disabled = true);
+  setTimeout(() => $('qcard').classList.add('leave'), 180);
+  setTimeout(() => {
+    $('qcard').classList.remove('leave');
+    if (step === 9) { show('result'); renderResult(); $('resulttitle').focus(); }
+    else { step++; renderQuestion(); window.scrollTo({ top: 0 }); $('question').focus({ preventScroll: true }); }
+  }, 440);
+});
+
+$('start').onclick = () => {
+  const name = $('start-name').value.trim(), email = $('start-email');
+  if (!name || !email.value.trim() || !email.checkValidity()) {
+    $('start-error').textContent = UI[lang].required; (!name ? $('start-name') : email).focus(); return;
+  }
+  $('start-error').textContent = '';
+  window.quizParticipantContact = { name, email: email.value.trim(), phone: $('start-phone').value.trim() };
+  step = 0; answers = []; submitted = false; show('quiz'); renderQuestion(); $('question').focus({ preventScroll: true });
+};
+
+function renderResult() {
+  const t = UI[lang], s = score();
+  $('resulttitle').textContent = submitted ? t.done : t.resulttitle;
+  $('final-interest').hidden = submitted;
+  $('final-photo').hidden = submitted;
+  $('score-block').hidden = !submitted;
+  if (!submitted) return;
+  $('score').innerHTML = `<span>${s}</span><small>/ 10</small>`;
+  $('resulttext').textContent = s >= 9 ? t.great : s >= 6 ? t.mid : t.low;
+  const wrong = DATA.map((q, i) => ({ q, i })).filter(({ q, i }) => answers[i] !== q.ok);
+  $('review-toggle').hidden = wrong.length === 0;
+  $('review-toggle').textContent = $('review').hidden ? t.review : t.hide;
+  $('review').innerHTML = wrong.length ? wrong.map(({ q, i }) =>
+    `<div class="review-item"><img src="${q.img}" alt="" loading="lazy"><div><strong>${i + 1}. ${esc(q.topic[lang])}</strong><span>${esc(q.q[lang])}</span><br><span class="review-answer ${q.ok ? 'is-ok' : ''}">${t.answer}: ${esc(label(q, q.ok ? 'ok' : 'not'))}</span><p>${esc(q.x[lang])}</p></div></div>`).join('')
+    : '';
+  if (!wrong.length) { $('review').hidden = false; $('review').innerHTML = `<p class="all-right">${t.allright}</p>`; }
+}
+
+$('review-toggle').onclick = () => { $('review').hidden = !$('review').hidden; $('review-toggle').textContent = $('review').hidden ? UI[lang].review : UI[lang].hide; };
+
+$('final-interest').addEventListener('submit', async e => {
+  e.preventDefault();
+  const choice = $('final-interest').querySelector('input[name="final-interest"]:checked');
+  if (!choice) return;
+  const t = UI[lang], button = $('interest-submit'), status = $('interest-status');
+  button.disabled = true; status.textContent = t.sending;
+  try {
+    await window.submitQuizLead({ contact: window.quizParticipantContact || {}, quiz: QUIZ_NAME, score: `${score()}/10`, trainingInterest: choice.value, language: lang });
+    submitted = true; status.textContent = ''; renderResult(); $('resulttitle').focus();
+  } catch (err) {
+    button.disabled = false; status.textContent = t.fail;
+  }
+});
+
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
+  lang = b.dataset.lang;
+  history.replaceState(null, '', lang === 'en' ? '?lang=en' : location.pathname);
+  applyLanguage();
+});
+applyLanguage();
+</script>
+<script src="/site-form-submit.js?v=20261020"></script>
+<script src="/site-polish.js?v=20261211" defer></script>
+</body>
+</html>

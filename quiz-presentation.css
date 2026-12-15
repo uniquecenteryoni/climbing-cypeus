@@ -17,3 +17,5 @@ html[lang="en"] .quiz-cover-thumb .qt-line, html[lang="en"] .quiz-cover-thumb .q
 .quiz-cover-thumb .qt-tag { display:inline-flex; align-items:center; gap:8px; margin-top:12px; padding:6px 14px 6px 8px; border-radius:999px; background:rgba(17,24,20,.82); color:#fff; font-weight:700; font-size:1rem; border-bottom:3px solid #f5b51b; }
 [dir="rtl"] .quiz-cover-thumb .qt-tag { padding:6px 8px 6px 14px; }
 .quiz-cover-thumb .qt-check { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#f5b51b; color:#111; font-size:.85rem; font-weight:900; }
+/* No going back in quizzes: answer once and move on (owner decision 2026-12-15). */
+.question-back, .quiz-question-back { display:none !important; }

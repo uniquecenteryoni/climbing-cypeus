@@ -11,6 +11,17 @@
        ------------------------------------------------------------------ */
     var NEW_CONTENT = [
         {
+            id: 'ok-or-not-quiz',
+            date: '2026-12-15',
+            type: 'quiz',
+            path: '/ok-or-not-quiz/',
+            enPath: '/ok-or-not-quiz/?lang=en',
+            image: '/pics/Galerry/climb22.webp',
+            imagePosition: 'center 55%',
+            he: { line: 'תקין', hl: 'או לא?', title: 'תקין או לא תקין?', text: '10 מצבים גבוליים מהשטח. חלקם נראים מסוכנים ובסדר גמור, וחלקם לא.' },
+            en: { line: 'OK', hl: 'or not?', title: 'OK or not OK?', text: '10 borderline situations from the crag. Some look risky and are fine; some are not.' }
+        },
+        {
             id: 'bolts-article',
             date: '2026-12-08',
             type: 'article',
@@ -124,11 +135,12 @@
     function showNewContentPopup() {
         if (store.get('sessionStorage', 'cc-new-shown')) return;
         if (/\/(admin|waiver)(\/|$)/.test(location.pathname)) return;
+        if (/(quiz)(\/|\.html)?$/.test(location.pathname.replace(/\/+$/, ''))) return; /* never cover quiz answers */
         var item = pickNewItem();
         if (!item) return;
         var en = isEnglish();
         var t = en ? item.en : item.he;
-        var href = (en ? '/en' : '') + item.path;
+        var href = en ? (item.enPath || '/en' + item.path) : item.path;
         var badge = item.type === 'quiz' ? (en ? 'New quiz' : 'בוחן חדש') : (en ? 'New article' : 'מאמר חדש');
         var cta = item.type === 'quiz' ? (en ? 'Take the quiz' : 'לבוחן') : (en ? 'Read the article' : 'לקריאת המאמר');
         var close = en ? 'Close' : 'סגירה';

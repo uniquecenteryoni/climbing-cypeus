@@ -1104,6 +1104,7 @@
 <link rel="stylesheet" href="../promo-strips.css?v=20261003-1">
 <script src="../guide-navigation.js" defer></script>
 <link rel="stylesheet" href="/site-polish.css?v=20261211">
+<link rel="stylesheet" href="../climber-guide-layout.css?v=20261216">
 </head>
 <body class="landing-page">
 <!-- Navigation -->
@@ -1160,7 +1161,8 @@
 <a href="#bouldering" onmouseout="this.style.background='transparent'" onmouseover="this.style.background='rgba(255,255,255,0.2)'" style="color: white; text-decoration: none; padding: 0.5rem 1.5rem; border-radius: 5px; transition: all 0.3s; font-weight: 500;">
 <span data-i18n="guide-nav-bouldering">Bouldering</span>
 </a>
-<a href="/en/equipment#rental" onmouseout="this.style.background='transparent'" onmouseover="this.style.background='rgba(255,255,255,0.2)'" style="color: white; text-decoration: none; padding: 0.5rem 1.5rem; border-radius: 5px; transition: all 0.3s; font-weight: 500;">
+<a href="#guidebooks" onmouseout="this.style.background='transparent'" onmouseover="this.style.background='rgba(255,255,255,0.2)'" style="color: white; text-decoration: none; padding: 0.5rem 1.5rem; border-radius: 5px; transition: all 0.3s; font-weight: 500;"><span data-i18n="guide-nav-guidebooks">Guidebooks</span></a>
+                <a href="/en/equipment#rental" onmouseout="this.style.background='transparent'" onmouseover="this.style.background='rgba(255,255,255,0.2)'" style="color: white; text-decoration: none; padding: 0.5rem 1.5rem; border-radius: 5px; transition: all 0.3s; font-weight: 500;">
 <span data-i18n="nav-equipment-rental">Climbing Equipment Rental</span>
 </a>
 </nav>
@@ -1203,16 +1205,59 @@
 <section aria-labelledby="guide-about-climbing-title" class="guide-shade-strip guide-about-climbing">
 <div class="guide-about-climbing-inner">
 <h2 data-i18n="guide-about-climbing-title" id="guide-about-climbing-title">About Climbing</h2>
-<p data-i18n-html="guidebook-desc-1">Climbing in Cyprus is spread across the whole island, so it's easy to combine with a holiday. In the west, the Paphos district has the biggest concentration of crags, from popular warm-ups to the island's hardest lines, and the Akamas coast adds sea views. The Kyrenia (Pentadaktylos) range in the north, the Troodos mountains in the centre and Cavo Greco near Ayia Napa in the southeast round out the map.</p>
-<div class="guide-about-climbing-gallery">
-    <figure><img src="../pics/guidebook1.webp" alt="Grade overview chart of Cyprus routes, from the Cyprus Climbing Guidebook" loading="lazy"><figcaption data-i18n-html="guidebook-image-caption-left">Route grade distribution in Cyprus<br><small>Graphic: <a href="https://www.cyprusclimbing.com/climbing" target="_blank" rel="noopener">Cyprus Climbing Guidebook</a></small></figcaption></figure>
-    <figure><img src="../pics/guidebook2.webp" alt="Map of Cyprus climbing areas, from the Cyprus Climbing Guidebook" loading="lazy"><figcaption data-i18n-html="guidebook-image-caption-right">Climbing areas across the island<br><small>Graphic: <a href="https://www.cyprusclimbing.com/climbing" target="_blank" rel="noopener">Cyprus Climbing Guidebook</a></small></figcaption></figure>
-</div>
+<div class="guide-about-row"><p data-i18n-html="guidebook-desc-1">Climbing in Cyprus is spread across the whole island, so it's easy to combine with a holiday. In the west, the Paphos district has the biggest concentration of crags, from popular warm-ups to the island's hardest lines, and the Akamas coast adds sea views. The Kyrenia (Pentadaktylos) range in the north, the Troodos mountains in the centre and Cavo Greco near Ayia Napa in the southeast round out the map.</p><figure class="guide-info-card guide-areas-card"><figcaption class="guide-info-card-head"><strong data-i18n="guide-areas-title">Where to climb on the island</strong></figcaption><svg class="guide-areas-map" viewBox="0 0 417 264" role="img" aria-labelledby="guide-areas-map-title"><title id="guide-areas-map-title">Schematic map of Cyprus with the four climbing areas</title><path class="guide-map-land" d="M23,146 L33,132 L40,146 L51,154 L61,142 L69,128 L94,124 L110,128 L130,128 L135,112 L132,94 L130,84 L151,90 L176,92 L195,94 L225,94 L258,88 L290,78 L323,66 L356,50 L381,38 L403,24 L389,34 L359,52 L331,72 L304,86 L299,108 L297,132 L299,152 L310,162 L320,168 L307,172 L290,170 L258,176 L248,186 L245,198 L217,212 L184,222 L151,228 L146,236 L140,248 L127,236 L118,230 L94,230 L69,222 L48,212 L45,198 L32,186 L25,170Z"/><g class="guide-map-marker"><circle cx="53" cy="176" r="13"/><text x="53" y="176">1</text></g><g class="guide-map-marker"><circle cx="179" cy="100" r="13"/><text x="179" y="100">2</text></g><g class="guide-map-marker"><circle cx="127" cy="176" r="13"/><text x="127" y="176">3</text></g><g class="guide-map-marker"><circle cx="317" cy="166" r="13"/><text x="317" y="166">4</text></g></svg><ol class="guide-areas-list"><li><span class="guide-area-num" aria-hidden="true">1</span><div><strong data-i18n="guide-area-1-name">Paphos & Akamas · West</strong><span data-i18n="guide-area-1-desc">Gerakopetra, Episkopi, Diarizous and the Ineia–Droushia boulders</span></div></li><li><span class="guide-area-num" aria-hidden="true">2</span><div><strong data-i18n="guide-area-2-name">Kyrenia range · North</strong><span data-i18n="guide-area-2-desc">Goat House, Garga-Suyu and Buffawall, limestone with tufas</span></div></li><li><span class="guide-area-num" aria-hidden="true">3</span><div><strong data-i18n="guide-area-3-name">Troodos mountains · Centre</strong><span data-i18n="guide-area-3-desc">Crags among the mountains in the middle of the island</span></div></li><li><span class="guide-area-num" aria-hidden="true">4</span><div><strong data-i18n="guide-area-4-name">Cavo Greco · Southeast</strong><span data-i18n="guide-area-4-desc">Sharp limestone above the sea, near Ayia Napa</span></div></li></ol></figure></div>
 <p data-i18n-html="guidebook-desc-2">Most of the climbing is on <a href="https://en.wikipedia.org/wiki/Limestone" target="_blank" rel="noopener">limestone</a>, but it feels different from area to area: smooth, compact walls in the Dhiarizos valley and around Episkopi, pockets and <a href="https://en.wikipedia.org/wiki/Tufa" target="_blank" rel="noopener">tufas</a> in the northern range, and sharp, rough rock by the sea at Cavo Greco. Akamas is the exception: its crags and boulders are a dense <a href="https://en.wikipedia.org/wiki/Sandstone" target="_blank" rel="noopener">sandstone</a>, with sport and trad routes and plenty of bouldering.</p>
 <p class="guide-geology-link" data-i18n-html="guidebook-geology-link"><a href="/en/geology-climbing-cyprus"><b>What are we climbing on?</b> Read the full article on the rock of Cyprus crags, Gerakopetra sandstone and climbing after rain →</a></p>
-<p data-i18n="guidebook-desc-3">Grades run from easy 5s up to around 8b+/8c, with most routes in the 6s and 7s, and there are still projects waiting for a first ascent. With well over 600 bolted routes, there's enough for a full week of climbing at almost any level.</p>
+<div class="guide-about-row"><p data-i18n="guidebook-desc-3">Grades run from easy 5s up to around 8b+/8c, with most routes in the 6s and 7s, and there are still projects waiting for a first ascent. With well over 600 bolted routes, there's enough for a full week of climbing at almost any level.</p><figure class="guide-info-card guide-grades-card"><figcaption class="guide-info-card-head"><strong data-i18n="guide-grades-title">Routes by grade</strong><span data-i18n="guide-grades-total">627 routes</span></figcaption><ul class="guide-grades" aria-label="Routes by grade"><li style="--v:95"><span class="guide-grade-label"><span data-i18n-html="guide-grade-1">Up to <bdi dir="ltr">5c+</bdi></span></span><span class="guide-grade-bar" aria-hidden="true"><i></i></span><span class="guide-grade-count">95</span></li><li style="--v:130"><span class="guide-grade-label"><span data-i18n-html="guide-grade-2"><bdi dir="ltr">6a–6b+</bdi></span></span><span class="guide-grade-bar" aria-hidden="true"><i></i></span><span class="guide-grade-count">130</span></li><li style="--v:178"><span class="guide-grade-label"><span data-i18n-html="guide-grade-3"><bdi dir="ltr">6c–7a+</bdi></span></span><span class="guide-grade-bar" aria-hidden="true"><i></i></span><span class="guide-grade-count">178</span></li><li style="--v:128"><span class="guide-grade-label"><span data-i18n-html="guide-grade-4"><bdi dir="ltr">7b–7c+</bdi></span></span><span class="guide-grade-bar" aria-hidden="true"><i></i></span><span class="guide-grade-count">128</span></li><li style="--v:96"><span class="guide-grade-label"><span data-i18n-html="guide-grade-5"><bdi dir="ltr">8a</bdi> and up</span></span><span class="guide-grade-bar" aria-hidden="true"><i></i></span><span class="guide-grade-count">96</span></li></ul><p class="guide-chart-source" data-i18n-html="guide-grades-source">Data: <a href="https://www.cyprusclimbing.com/" target="_blank" rel="noopener">Cyprus Climbing Guidebook</a>, 2025 edition</p></figure></div>
 </div>
 </section>
+
+        <section id="guidebooks" class="guide-books" aria-labelledby="guide-books-title">
+            <h2 id="guide-books-title" data-i18n="guide-books-title">Guidebooks & App</h2>
+            <p class="guide-books-intro" data-i18n="guide-books-intro">Approaches, sectors and full route details are in the island's two official guidebooks and the FirstBolt app. Buy them on the official sites, or order through me and pick them up in Cyprus with no shipping.</p>
+            <div class="guide-books-grid">
+                <article class="guide-book-card">
+                    <div class="guide-book-media"><img src="../pics/guide.webp" alt="The Cyprus sport climbing guidebook" loading="lazy"></div>
+                    <div class="guide-book-body">
+                        <span class="guide-book-kicker" data-i18n="guide-books-kicker-sport">Sport & lead climbing</span>
+                        <h3 data-i18n="guidebook-title">Cyprus Climbing Guidebook</h3>
+                        <ul class="guide-book-features"><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="guidebook-feature-1">Detailed route descriptions for 600+ climbs</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="guidebook-feature-2">Accurate GPS coordinates for all sectors</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="guidebook-feature-3">Color topos and photos</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="guidebook-feature-4">Local tips and beta</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="guidebook-feature-5">Access information and parking</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="guidebook-feature-6">Best seasons to climb each area</span></li></ul>
+                        <p class="guide-book-note"><i class="fas fa-truck-fast" aria-hidden="true"></i><span data-i18n="guidebook-order-note">Pick up directly from me - save on shipping!</span></p>
+                        <p class="guide-book-note"><i class="fas fa-lightbulb" aria-hidden="true"></i><span data-i18n="guidebook-combo-tip">Perfect combo: Order the guidebook + rent equipment on the same day</span></p>
+                        <div class="guide-book-actions">
+                            <a class="guide-book-btn is-primary" href="https://www.cyprusclimbing.com/" target="_blank" rel="noopener" data-i18n="guidebook-official-order">Buy on the official website</a>
+                            <a class="guide-book-btn" href="/#contact" data-equipment-type="Cyprus Climbing Guidebook" data-i18n="guidebook-order-btn">Contact to Order</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="guide-book-card">
+                    <div class="guide-book-media is-cover"><img src="../pics/bouldering-guide-cover.webp" alt="Cover of the Cyprus bouldering guidebook" loading="lazy"></div>
+                    <div class="guide-book-body">
+                        <span class="guide-book-kicker" data-i18n="guide-books-kicker-bouldering">Bouldering</span>
+                        <h3 data-i18n="bouldering-guidebook-title">Cyprus Bouldering Guidebook</h3>
+                        <p data-i18n="bouldering-guidebook-intro">A comprehensive guide to the bouldering areas around Inia and Droushia — around 700 problems, maps, topos, photos, and approach information.</p>
+                        <ul class="guide-book-features"><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="bouldering-guidebook-feature-1">Clear maps and topos</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="bouldering-guidebook-feature-2">GPS and approach information</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="bouldering-guidebook-feature-3">Photos and problem descriptions</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="bouldering-guidebook-feature-4">Practical day-planning information</span></li></ul>
+                        <p class="guide-book-note"><i class="fas fa-hand-holding" aria-hidden="true"></i><span data-i18n="guidebook-pickup">Order in advance and pick up the guidebook directly from me in Cyprus.</span></p>
+                        <div class="guide-book-actions">
+                            <a class="guide-book-btn is-primary" href="https://boulderingcyprus.com/" target="_blank" rel="noopener" data-i18n="bouldering-guidebook-official">Buy on the official website</a>
+                            <a class="guide-book-btn" href="/#contact" data-equipment-type="Cyprus Bouldering Guidebook" data-i18n="bouldering-guidebook-pickup">Order and pick up from me</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="guide-book-card is-app">
+                    <div class="guide-book-media is-app"><img src="../pics/firstbolt-app-screen.webp" alt="Route screen in the FirstBolt app" loading="lazy"></div>
+                    <div class="guide-book-body">
+                        <span class="guide-book-kicker" data-i18n="guide-books-kicker-app">App</span>
+                        <img class="guide-book-logo" src="../pics/firstbolt-logo.webp" alt="FirstBolt" loading="lazy">
+                        <h3 data-i18n="firstbolt-title">FirstBolt — A Smart Guide for Climbers</h3>
+                        <p data-i18n="firstbolt-desc">Scan the first bolt to get the route, grade, and relevant information. The app includes Cyprus climbing routes, with around 80% already mapped and scannable.</p>
+                        <div class="guide-book-actions">
+                            <a class="guide-book-btn is-primary" href="https://www.first-bolt.com/" target="_blank" rel="noopener" data-i18n-html="firstbolt-cta">Download and learn about FirstBolt</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
 <h2 data-i18n="guide-climbing-walls-title">Indoor Climbing Walls in Cyprus</h2>
 <p data-i18n="guide-climbing-walls-intro">Cyprus offers several quality indoor climbing walls scattered across the island. In recent years, new and modern facilities have opened, offering diverse climbing options for climbers of all levels. The walls are mainly located in major cities and offer an excellent place for training, meeting local climbers, and staying fit on rainy days or extreme heat.</p>
 <div class="climbing-wall-box climbing-walls-carousel" data-walls-carousel="">
@@ -1367,19 +1412,7 @@
 <p data-i18n-html="guide-bouldering-p2">The <a href="https://www.first-bolt.com/" rel="noopener" target="_blank"><strong>FirstBolt</strong></a> app contains Cyprus climbing routes, with around 80% already mapped and scannable. It includes problem details and approach directions, making it a useful companion for exploring the island's boulders and crags.</p>
 <p data-i18n-html="guide-bouldering-p3"><strong>Development is moving quickly!</strong> Local and international climbers add new boulders every month. The island's current hardest boulder is rated <strong>8a (V11)</strong>, and dozens of high-grade projects are still waiting for first ascents.</p>
 <p data-i18n="guide-bouldering-p4">Even as a climber who is not primarily a boulderer, I highly recommend this area. The combination of quality rock, views across the sea and valleys, and a peaceful atmosphere creates a unique bouldering experience.</p>
-<section aria-labelledby="firstbolt-title" class="firstbolt-promo full-width-strip">
-<div class="article-container">
-<div aria-label="FirstBolt app preview" class="firstbolt-phone">
-<img alt="FirstBolt climbing app route screen" loading="lazy" src="../pics/firstbolt-app-screen.webp"/>
-</div>
-<div>
-<img alt="FirstBolt" class="firstbolt-brand-logo" loading="lazy" src="../pics/firstbolt-logo.webp"/>
-<h3 data-i18n="firstbolt-title" id="firstbolt-title">FirstBolt — A Smart Guide for Climbers</h3>
-<p data-i18n="firstbolt-desc">Scan the first bolt to get the route, grade, and relevant information. The app includes Cyprus climbing routes, with around 80% already mapped and scannable.</p>
-<a class="firstbolt-cta" data-i18n="firstbolt-cta" href="https://www.first-bolt.com/" rel="noopener" target="_blank">Download and learn about FirstBolt</a>
-</div>
-</div>
-</section>
+<p class="guide-books-pointer"><a href="#guidebooks" data-i18n-html="guide-books-pointer"><i class="fas fa-book-open" aria-hidden="true"></i> The bouldering guidebook and the FirstBolt app are in the <strong>Guidebooks & App</strong> chapter</a></p>
 <!-- YouTube Videos Section -->
 <div class="guide-videos-section" style="margin: 3rem 0;">
 <h3 style="color: #2c5f2d; margin-bottom: 0.5rem; font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
@@ -1424,16 +1457,6 @@
 <p class="guide-image-caption">Bouldering around Ineia &amp; Drousia</p>
 </div>
 <section aria-label="Bouldering resources" class="bouldering-resources">
-<div class="bouldering-guide-feature">
-<div class="bouldering-guide-copy">
-<h3 data-i18n="guide-bouldering-guide-title">The official Cyprus bouldering guidebook is ready!</h3>
-<p data-i18n="guide-bouldering-guide-desc">The official guide maps the bouldering areas around Akamas, Ineia and Droushia: nearly 700 problems from Font 3 to 8A, clear maps, GPS pins, approach directions and route photos. Most approaches are short, making the area especially good for winter sessions. Watch the preview and learn more.</p>
-<a class="guide-video-link" data-i18n="guide-bouldering-guide-cta" href="https://boulderingcyprus.com/" rel="noopener" target="_blank">Buy the Cyprus bouldering guidebook</a>
-</div>
-<div class="bouldering-guide-book">
-<img alt="Cover of the Cyprus bouldering guide" loading="lazy" src="../pics/bouldering-guide-cover.webp"/>
-</div>
-</div>
 <div class="topo-download-compact">
 <!-- Topo Download Form -->
 <div class="topo-form-compact">

@@ -1105,6 +1105,7 @@
 <link rel="stylesheet" href="promo-strips.css?v=20261003-1">
 <script src="guide-navigation.js" defer></script>
 <link rel="stylesheet" href="/site-polish.css?v=20261211">
+<link rel="stylesheet" href="climber-guide-layout.css?v=20261216">
 </head>
 
 <body class="landing-page">
@@ -1164,6 +1165,7 @@
                 <a href="#bouldering" style="color: white; text-decoration: none; padding: 0.5rem 1.5rem; border-radius: 5px; transition: all 0.3s; font-weight: 500;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='transparent'">
                     <span data-i18n="guide-nav-bouldering">בולדרינג</span>
                 </a>
+                <a href="#guidebooks" style="color: white; text-decoration: none; padding: 0.5rem 1.5rem; border-radius: 5px; transition: all 0.3s; font-weight: 500;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='transparent'"><span data-i18n="guide-nav-guidebooks">גיידבוקים</span></a>
                 <a href="/equipment#rental" style="color: white; text-decoration: none; padding: 0.5rem 1.5rem; border-radius: 5px; transition: all 0.3s; font-weight: 500;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='transparent'">
                     <span data-i18n="nav-equipment-rental">השכרת ציוד</span>
                 </a>
@@ -1232,20 +1234,63 @@
         <section class="guide-shade-strip guide-about-climbing" aria-labelledby="guide-about-climbing-title">
             <div class="guide-about-climbing-inner">
                 <h2 id="guide-about-climbing-title" data-i18n="guide-about-climbing-title">אודות הטיפוס</h2>
-                <p data-i18n-html="guidebook-desc-1">
+                <div class="guide-about-row"><p data-i18n-html="guidebook-desc-1">
                     הטיפוס בקפריסין פזור על פני כל האי, כך שקל לשלב אותו בחופשה. במערב, מחוז פאפוס מרכז את רוב המצוקים, ממסלולי חימום פופולריים ועד הקווים הקשים ביותר באי, וחוף אקאמס מוסיף נוף לים. רכס קירניה (פנטדקטילוס) בצפון, הרי טרודוס במרכז וקאבו גרקו ליד איה נאפה בדרום-מזרח משלימים את התמונה.
-                </p>
-                <div class="guide-about-climbing-gallery">
-                    <figure><img src="pics/guidebook1.webp" alt="גרף דירוגי המסלולים בקפריסין, מתוך Cyprus Climbing Guidebook" loading="lazy"><figcaption data-i18n-html="guidebook-image-caption-left">פריסת דירוג המסלולים בקפריסין<br><small>גרפיקה: <a href="https://www.cyprusclimbing.com/climbing" target="_blank" rel="noopener">Cyprus Climbing Guidebook</a></small></figcaption></figure>
-                    <figure><img src="pics/guidebook2.webp" alt="מפת אזורי הטיפוס בקפריסין, מתוך Cyprus Climbing Guidebook" loading="lazy"><figcaption data-i18n-html="guidebook-image-caption-right">אזורי הטיפוס באי<br><small>גרפיקה: <a href="https://www.cyprusclimbing.com/climbing" target="_blank" rel="noopener">Cyprus Climbing Guidebook</a></small></figcaption></figure>
-                </div>
+                </p><figure class="guide-info-card guide-areas-card"><figcaption class="guide-info-card-head"><strong data-i18n="guide-areas-title">איפה מטפסים באי</strong></figcaption><svg class="guide-areas-map" viewBox="0 0 417 264" role="img" aria-labelledby="guide-areas-map-title"><title id="guide-areas-map-title">מפה סכמטית של קפריסין עם ארבעת אזורי הטיפוס</title><path class="guide-map-land" d="M23,146 L33,132 L40,146 L51,154 L61,142 L69,128 L94,124 L110,128 L130,128 L135,112 L132,94 L130,84 L151,90 L176,92 L195,94 L225,94 L258,88 L290,78 L323,66 L356,50 L381,38 L403,24 L389,34 L359,52 L331,72 L304,86 L299,108 L297,132 L299,152 L310,162 L320,168 L307,172 L290,170 L258,176 L248,186 L245,198 L217,212 L184,222 L151,228 L146,236 L140,248 L127,236 L118,230 L94,230 L69,222 L48,212 L45,198 L32,186 L25,170Z"/><g class="guide-map-marker"><circle cx="53" cy="176" r="13"/><text x="53" y="176">1</text></g><g class="guide-map-marker"><circle cx="179" cy="100" r="13"/><text x="179" y="100">2</text></g><g class="guide-map-marker"><circle cx="127" cy="176" r="13"/><text x="127" y="176">3</text></g><g class="guide-map-marker"><circle cx="317" cy="166" r="13"/><text x="317" y="166">4</text></g></svg><ol class="guide-areas-list"><li><span class="guide-area-num" aria-hidden="true">1</span><div><strong data-i18n="guide-area-1-name">פאפוס ואקאמס · מערב</strong><span data-i18n="guide-area-1-desc">Gerakopetra, Episkopi, Diarizous והבולדרינג של אינייה-דרושיה</span></div></li><li><span class="guide-area-num" aria-hidden="true">2</span><div><strong data-i18n="guide-area-2-name">רכס קירניה · צפון</strong><span data-i18n="guide-area-2-desc">Goat House, Garga-Suyu ו-Buffawall, גיר עם טופות</span></div></li><li><span class="guide-area-num" aria-hidden="true">3</span><div><strong data-i18n="guide-area-3-name">הרי טרודוס · מרכז</strong><span data-i18n="guide-area-3-desc">מצוקים בין רכסי ההרים שבמרכז האי</span></div></li><li><span class="guide-area-num" aria-hidden="true">4</span><div><strong data-i18n="guide-area-4-name">קאבו גרקו · דרום-מזרח</strong><span data-i18n="guide-area-4-desc">גיר חד מעל הים, ליד איה נאפה</span></div></li></ol></figure></div>
                 <p data-i18n-html="guidebook-desc-2">
                     רוב הטיפוס הוא על <a href="https://he.wikipedia.org/wiki/%D7%90%D7%91%D7%9F_%D7%92%D7%99%D7%A8" target="_blank" rel="noopener">אבן גיר</a>, אבל היא מרגישה אחרת בכל אזור: קירות חלקים וקומפקטיים בעמק דיאריזוס ובאזור אפיסקופי, כיסים ו<a href="https://en.wikipedia.org/wiki/Tufa" target="_blank" rel="noopener">טופות</a> ברכס הצפוני, וסלע חד ומחוספס ליד הים בקאבו גרקו. אקאמס יוצא דופן: המצוקים והבולדרים שם עשויים <a href="https://he.wikipedia.org/wiki/%D7%90%D7%91%D7%9F_%D7%97%D7%95%D7%9C" target="_blank" rel="noopener">אבן חול</a> דחוסה, עם מסלולי ספורט וטראד והרבה בולדרינג.
                 </p>
                 <p class="guide-geology-link" data-i18n-html="guidebook-geology-link"><a href="/geology-climbing-cyprus"><b>על מה אנחנו מטפסים?</b> המאמר המלא על הגאולוגיה של מצוקי קפריסין, אבן החול של Gerakopetra ומתי מטפסים אחרי גשם →</a></p>
-                <p data-i18n="guidebook-desc-3">
+                <div class="guide-about-row"><p data-i18n="guidebook-desc-3">
                     הדירוגים נעים מ-5 קלים ועד סביבות 8b+/8c, רוב המסלולים בטווח של 6 ו-7, ועדיין יש פרויקטים שמחכים לעלייה ראשונה. עם יותר מ-600 מסלולים מבולטים, יש מספיק לשבוע שלם של טיפוס כמעט בכל רמה.
-                </p>
+                </p><figure class="guide-info-card guide-grades-card"><figcaption class="guide-info-card-head"><strong data-i18n="guide-grades-title">כמה מסלולים בכל דירוג</strong><span data-i18n="guide-grades-total">627 מסלולים</span></figcaption><ul class="guide-grades" aria-label="כמה מסלולים בכל דירוג"><li style="--v:95"><span class="guide-grade-label"><span data-i18n-html="guide-grade-1">עד <bdi dir="ltr">5c+</bdi></span></span><span class="guide-grade-bar" aria-hidden="true"><i></i></span><span class="guide-grade-count">95</span></li><li style="--v:130"><span class="guide-grade-label"><span data-i18n-html="guide-grade-2"><bdi dir="ltr">6a–6b+</bdi></span></span><span class="guide-grade-bar" aria-hidden="true"><i></i></span><span class="guide-grade-count">130</span></li><li style="--v:178"><span class="guide-grade-label"><span data-i18n-html="guide-grade-3"><bdi dir="ltr">6c–7a+</bdi></span></span><span class="guide-grade-bar" aria-hidden="true"><i></i></span><span class="guide-grade-count">178</span></li><li style="--v:128"><span class="guide-grade-label"><span data-i18n-html="guide-grade-4"><bdi dir="ltr">7b–7c+</bdi></span></span><span class="guide-grade-bar" aria-hidden="true"><i></i></span><span class="guide-grade-count">128</span></li><li style="--v:96"><span class="guide-grade-label"><span data-i18n-html="guide-grade-5"><bdi dir="ltr">8a</bdi> ומעלה</span></span><span class="guide-grade-bar" aria-hidden="true"><i></i></span><span class="guide-grade-count">96</span></li></ul><p class="guide-chart-source" data-i18n-html="guide-grades-source">מקור הנתונים: <a href="https://www.cyprusclimbing.com/" target="_blank" rel="noopener">Cyprus Climbing Guidebook</a>, מהדורת 2025</p></figure></div>
+            </div>
+        </section>
+
+        <section id="guidebooks" class="guide-books" aria-labelledby="guide-books-title">
+            <h2 id="guide-books-title" data-i18n="guide-books-title">גיידבוקים ואפליקציה</h2>
+            <p class="guide-books-intro" data-i18n="guide-books-intro">דרכי גישה, סקטורים ומסלולים מפורטים תמצאו בשני הגיידבוקים הרשמיים של האי ובאפליקציית FirstBolt. אפשר לקנות באתר הרשמי, או להזמין אליי ולאסוף בקפריסין בלי משלוח.</p>
+            <div class="guide-books-grid">
+                <article class="guide-book-card">
+                    <div class="guide-book-media"><img src="pics/guide.webp" alt="הגיידבוק לטיפוס ספורט בקפריסין" loading="lazy"></div>
+                    <div class="guide-book-body">
+                        <span class="guide-book-kicker" data-i18n="guide-books-kicker-sport">טיפוס ספורט והובלה</span>
+                        <h3 data-i18n="guidebook-title">גייד בוק לטיפוס בקפריסין</h3>
+                        <ul class="guide-book-features"><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="guidebook-feature-1">תיאורי מסלולים מפורטים ל-600+ טיפוסים</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="guidebook-feature-2">קואורדינטות GPS מדויקות לכל הסקטורים</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="guidebook-feature-3">טופו צבעוני ותמונות</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="guidebook-feature-4">טיפים מקומיים ובטא</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="guidebook-feature-5">מידע גישה וחניה</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="guidebook-feature-6">העונות הטובות ביותר לטפס בכל אזור</span></li></ul>
+                        <p class="guide-book-note"><i class="fas fa-truck-fast" aria-hidden="true"></i><span data-i18n="guidebook-order-note">הזמינו את הגייד בוק ישירות אליי וחסכו את המשלוח!</span></p>
+                        <p class="guide-book-note"><i class="fas fa-lightbulb" aria-hidden="true"></i><span data-i18n="guidebook-combo-tip">קומבו מושלם: הזמן את הגייד בוק + השכר ציוד באותו יום</span></p>
+                        <div class="guide-book-actions">
+                            <a class="guide-book-btn is-primary" href="https://www.cyprusclimbing.com/" target="_blank" rel="noopener" data-i18n="guidebook-official-order">רכישה באתר הרשמי</a>
+                            <a class="guide-book-btn" href="/#contact" data-equipment-type="גייד בוק לטיפוס בקפריסין" data-i18n="guidebook-order-btn">צור קשר להזמנה</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="guide-book-card">
+                    <div class="guide-book-media is-cover"><img src="pics/bouldering-guide-cover.webp" alt="כריכת גיידבוק הבולדרינג של קפריסין" loading="lazy"></div>
+                    <div class="guide-book-body">
+                        <span class="guide-book-kicker" data-i18n="guide-books-kicker-bouldering">בולדרינג</span>
+                        <h3 data-i18n="bouldering-guidebook-title">גייד בוק לבולדרינג בקפריסין</h3>
+                        <p data-i18n="bouldering-guidebook-intro">הגייד המקיף לאזורי הבולדרינג של אינייה ודרושיה — כ־700 בעיות, מפות, טופואים, תמונות ודרכי הגעה.</p>
+                        <ul class="guide-book-features"><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="bouldering-guidebook-feature-1">מפות וטופואים ברורים</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="bouldering-guidebook-feature-2">GPS ודרכי הגעה</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="bouldering-guidebook-feature-3">תמונות ותיאורי בעיות</span></li><li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="bouldering-guidebook-feature-4">תכנון יום טיפוס נוח</span></li></ul>
+                        <p class="guide-book-note"><i class="fas fa-hand-holding" aria-hidden="true"></i><span data-i18n="guidebook-pickup">אפשר להזמין מראש ולאסוף את הגיידבוק ישירות ממני בקפריסין.</span></p>
+                        <div class="guide-book-actions">
+                            <a class="guide-book-btn is-primary" href="https://boulderingcyprus.com/" target="_blank" rel="noopener" data-i18n="bouldering-guidebook-official">רכישה באתר הרשמי</a>
+                            <a class="guide-book-btn" href="/#contact" data-equipment-type="גייד בוק לבולדרינג בקפריסין" data-i18n="bouldering-guidebook-pickup">הזמנה ואיסוף ממני</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="guide-book-card is-app">
+                    <div class="guide-book-media is-app"><img src="pics/firstbolt-app-screen.webp" alt="מסך מסלול באפליקציית FirstBolt" loading="lazy"></div>
+                    <div class="guide-book-body">
+                        <span class="guide-book-kicker" data-i18n="guide-books-kicker-app">אפליקציה</span>
+                        <img class="guide-book-logo" src="pics/firstbolt-logo.webp" alt="FirstBolt" loading="lazy">
+                        <h3 data-i18n="firstbolt-title">FirstBolt — מדריך חכם למטפסים</h3>
+                        <p data-i18n="firstbolt-desc">סרקו את הבולט הראשון וקבלו את המסלול, הדירוג והמידע הרלוונטי. האפליקציה כוללת את מסלולי הטיפוס בקפריסין, וכ־80% מהם כבר ממופים וניתנים לסריקה.</p>
+                        <div class="guide-book-actions">
+                            <a class="guide-book-btn is-primary" href="https://www.first-bolt.com/" target="_blank" rel="noopener" data-i18n-html="firstbolt-cta">הורדה ומידע על FirstBolt</a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -1450,19 +1495,7 @@
             בתור מטפס שהוא לא בולדריסט אני ממש ממליץ על האתר הזה, הוא ממש מיוחד. השילוב של הסלע האיכותי, הנופים המרהיבים לים ולעמקים, והאווירה השלווה הופכים את זה לחוויית בולדרינג ייחודית שקשה למצוא במקומות אחרים.
         </p>
 
-        <section class="firstbolt-promo full-width-strip" aria-labelledby="firstbolt-title">
-            <div class="article-container">
-            <div class="firstbolt-phone" aria-label="FirstBolt app preview">
-                <img src="pics/firstbolt-app-screen.webp" alt="FirstBolt climbing app route screen" loading="lazy">
-            </div>
-            <div>
-                <img class="firstbolt-brand-logo" src="pics/firstbolt-logo.webp" alt="FirstBolt" loading="lazy">
-                <h3 id="firstbolt-title" data-i18n="firstbolt-title">FirstBolt — מדריך חכם למטפסים</h3>
-                <p data-i18n="firstbolt-desc">סרקו את הבולט הראשון וקבלו את המסלול, הדירוג והמידע הרלוונטי. האפליקציה כוללת את מסלולי הטיפוס בקפריסין, וכ־80% מהם כבר ממופים וניתנים לסריקה.</p>
-                <a class="firstbolt-cta" href="https://www.first-bolt.com/" target="_blank" rel="noopener" data-i18n="firstbolt-cta"><i class="fas fa-download"></i> הורדה ומידע על FirstBolt</a>
-            </div>
-            </div>
-        </section>
+        <p class="guide-books-pointer"><a href="#guidebooks" data-i18n-html="guide-books-pointer"><i class="fas fa-book-open" aria-hidden="true"></i> גיידבוק הבולדרינג ואפליקציית FirstBolt נמצאים בפרק <strong>גיידבוקים ואפליקציה</strong></a></p>
 
         <!-- YouTube Videos Section -->
         <div style="margin: 3rem 0;">
@@ -1513,16 +1546,6 @@
         </div>
         
         <section class="bouldering-resources" aria-label="Bouldering resources">
-            <div class="bouldering-guide-feature">
-                <div class="bouldering-guide-copy">
-                    <h3 data-i18n="guide-bouldering-guide-title">הגיידבוק בולדרינג הרישמי של קפריסין כבר מוכן!</h3>
-                    <p data-i18n="guide-bouldering-guide-desc">מדריך הבולדרינג של קפריסין עושה סדר באזורי הבולדרינג המיוחדים באי. צפו בהצצה וקבלו מידע נוסף על המדריך.</p>
-                    <a class="guide-video-link" href="https://boulderingcyprus.com/" target="_blank" rel="noopener" data-i18n="guide-bouldering-guide-cta"><i class="fas fa-book-open"></i> רכישה ישירה של גיידבוק הבולדרינג</a>
-                </div>
-                <div class="bouldering-guide-book">
-                    <img src="pics/bouldering-guide-cover.webp" alt="כריכת גייד הבולדרינג של קפריסין" loading="lazy">
-                </div>
-            </div>
             
             <div class="topo-download-compact">
                 <!-- Topo Download Form -->
